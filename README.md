@@ -188,7 +188,7 @@ flowchart TB
 
 Built with React 19, TypeScript, Vite, Tailwind CSS 4, Base UI and Lucide. The UI components and design tokens come from the same design system as my other projects: Plus Jakarta Sans, a neutral palette, dark by default.
 
-The marketing site in [`site/`](site) is plain HTML and CSS, deployed to Cloudflare Pages by [`.github/workflows/deploy-site.yml`](.github/workflows/deploy-site.yml).
+The marketing site in [`site/`](site) is plain HTML and CSS, deployed to [everyscreen.pages.dev](https://everyscreen.pages.dev) by Cloudflare Pages on every push to `main` (no build step; output folder `site`).
 
 ## Contributing
 
