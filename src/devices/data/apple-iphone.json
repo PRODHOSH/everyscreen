@@ -1,0 +1,665 @@
+{
+  "family": "iPhone",
+  "manufacturer": "Apple",
+  "category": "phone",
+  "defaults": {
+    "devicePixelRatio": 3,
+    "orientations": [
+      "portrait",
+      "landscape"
+    ],
+    "defaultOrientation": "portrait",
+    "touch": true,
+    "userAgent": "ios-safari",
+    "frame": {
+      "style": "island",
+      "cornerRadius": 55,
+      "bezel": 12
+    },
+    "specConfidence": "verified",
+    "kind": "browser"
+  },
+  "devices": [
+    {
+      "id": "iphone-18-pro-max",
+      "name": "iPhone 18 Pro Max",
+      "family": "iPhone 18",
+      "year": 2026,
+      "viewport": {
+        "width": 440,
+        "height": 956
+      },
+      "frame": {
+        "cornerRadius": 62
+      },
+      "colors": [
+        {
+          "name": "Burgundy",
+          "hex": "#5d1e2b"
+        },
+        {
+          "name": "Glacier Blue",
+          "hex": "#b9cfe0"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e4e4e2"
+        },
+        {
+          "name": "Deep Black",
+          "hex": "#2a2a2d"
+        }
+      ]
+    },
+    {
+      "id": "iphone-18-pro",
+      "name": "iPhone 18 Pro",
+      "family": "iPhone 18",
+      "year": 2026,
+      "viewport": {
+        "width": 402,
+        "height": 874
+      },
+      "frame": {
+        "cornerRadius": 62
+      },
+      "colors": [
+        {
+          "name": "Burgundy",
+          "hex": "#5d1e2b"
+        },
+        {
+          "name": "Glacier Blue",
+          "hex": "#b9cfe0"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e4e4e2"
+        },
+        {
+          "name": "Deep Black",
+          "hex": "#2a2a2d"
+        }
+      ]
+    },
+    {
+      "id": "iphone-duo",
+      "name": "iPhone Duo",
+      "family": "iPhone 18",
+      "year": 2026,
+      "viewport": {
+        "width": 904,
+        "height": 640
+      },
+      "frame": {
+        "style": "foldable",
+        "cornerRadius": 34,
+        "bezel": 10
+      },
+      "fold": {
+        "viewport": {
+          "width": 474,
+          "height": 696
+        },
+        "frame": {
+          "cornerRadius": 48,
+          "bezel": 11
+        }
+      },
+      "colors": [
+        {
+          "name": "Night Sky",
+          "hex": "#232a3b"
+        },
+        {
+          "name": "Star White",
+          "hex": "#ecebe6"
+        }
+      ],
+      "note": "Opens like a book. Inner screen 2713×1920, cover screen 1422×2088, both at 3x (from leaked panel specs).",
+      "defaultOrientation": "landscape"
+    },
+    {
+      "id": "iphone-17-pro-max",
+      "name": "iPhone 17 Pro Max",
+      "family": "iPhone 17",
+      "year": 2025,
+      "viewport": {
+        "width": 440,
+        "height": 956
+      },
+      "frame": {
+        "cornerRadius": 62
+      },
+      "colors": [
+        {
+          "name": "Cosmic Orange",
+          "hex": "#e0712f"
+        },
+        {
+          "name": "Deep Blue",
+          "hex": "#2d3b55"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e4e4e2"
+        }
+      ]
+    },
+    {
+      "id": "iphone-17-pro",
+      "name": "iPhone 17 Pro",
+      "family": "iPhone 17",
+      "year": 2025,
+      "viewport": {
+        "width": 402,
+        "height": 874
+      },
+      "frame": {
+        "cornerRadius": 62
+      },
+      "colors": [
+        {
+          "name": "Cosmic Orange",
+          "hex": "#e0712f"
+        },
+        {
+          "name": "Deep Blue",
+          "hex": "#2d3b55"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e4e4e2"
+        }
+      ]
+    },
+    {
+      "id": "iphone-air",
+      "name": "iPhone Air",
+      "family": "iPhone 17",
+      "year": 2025,
+      "viewport": {
+        "width": 420,
+        "height": 912
+      },
+      "frame": {
+        "cornerRadius": 62,
+        "bezel": 10
+      },
+      "colors": [
+        {
+          "name": "Sky Blue",
+          "hex": "#cddfed"
+        },
+        {
+          "name": "Light Gold",
+          "hex": "#e8dcc2"
+        },
+        {
+          "name": "Cloud White",
+          "hex": "#f1f0eb"
+        },
+        {
+          "name": "Space Black",
+          "hex": "#202022"
+        }
+      ]
+    },
+    {
+      "id": "iphone-17",
+      "name": "iPhone 17",
+      "family": "iPhone 17",
+      "year": 2025,
+      "viewport": {
+        "width": 402,
+        "height": 874
+      },
+      "frame": {
+        "cornerRadius": 62
+      },
+      "colors": [
+        {
+          "name": "Lavender",
+          "hex": "#c9bedf"
+        },
+        {
+          "name": "Sage",
+          "hex": "#b3bea1"
+        },
+        {
+          "name": "Mist Blue",
+          "hex": "#a8bfd8"
+        },
+        {
+          "name": "White",
+          "hex": "#f1f0ec"
+        },
+        {
+          "name": "Black",
+          "hex": "#2b2b2d"
+        }
+      ]
+    },
+    {
+      "id": "iphone-17e",
+      "name": "iPhone 17e",
+      "family": "iPhone 17",
+      "year": 2026,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "frame": {
+        "style": "notch",
+        "cornerRadius": 47
+      },
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#f1f0ec"
+        },
+        {
+          "name": "Black",
+          "hex": "#2b2b2d"
+        }
+      ],
+      "specConfidence": "estimated"
+    },
+    {
+      "id": "iphone-16-pro-max",
+      "name": "iPhone 16 Pro Max",
+      "family": "iPhone 16",
+      "year": 2024,
+      "viewport": {
+        "width": 440,
+        "height": 956
+      },
+      "frame": {
+        "cornerRadius": 62
+      },
+      "colors": [
+        {
+          "name": "Desert Titanium",
+          "hex": "#c4a68b"
+        },
+        {
+          "name": "Natural Titanium",
+          "hex": "#bcb6ab"
+        },
+        {
+          "name": "White Titanium",
+          "hex": "#eeede8"
+        },
+        {
+          "name": "Black Titanium",
+          "hex": "#3b3b3c"
+        }
+      ]
+    },
+    {
+      "id": "iphone-16-pro",
+      "name": "iPhone 16 Pro",
+      "family": "iPhone 16",
+      "year": 2024,
+      "viewport": {
+        "width": 402,
+        "height": 874
+      },
+      "frame": {
+        "cornerRadius": 62
+      },
+      "colors": [
+        {
+          "name": "Desert Titanium",
+          "hex": "#c4a68b"
+        },
+        {
+          "name": "Natural Titanium",
+          "hex": "#bcb6ab"
+        },
+        {
+          "name": "White Titanium",
+          "hex": "#eeede8"
+        },
+        {
+          "name": "Black Titanium",
+          "hex": "#3b3b3c"
+        }
+      ]
+    },
+    {
+      "id": "iphone-16-plus",
+      "name": "iPhone 16 Plus",
+      "family": "iPhone 16",
+      "year": 2024,
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "colors": [
+        {
+          "name": "Ultramarine",
+          "hex": "#7d8de0"
+        },
+        {
+          "name": "Teal",
+          "hex": "#a5cfcb"
+        },
+        {
+          "name": "Pink",
+          "hex": "#f0c5cf"
+        },
+        {
+          "name": "White",
+          "hex": "#f1f0ec"
+        },
+        {
+          "name": "Black",
+          "hex": "#2b2b2d"
+        }
+      ]
+    },
+    {
+      "id": "iphone-16",
+      "name": "iPhone 16",
+      "family": "iPhone 16",
+      "year": 2024,
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "colors": [
+        {
+          "name": "Ultramarine",
+          "hex": "#7d8de0"
+        },
+        {
+          "name": "Teal",
+          "hex": "#a5cfcb"
+        },
+        {
+          "name": "Pink",
+          "hex": "#f0c5cf"
+        },
+        {
+          "name": "White",
+          "hex": "#f1f0ec"
+        },
+        {
+          "name": "Black",
+          "hex": "#2b2b2d"
+        }
+      ]
+    },
+    {
+      "id": "iphone-16e",
+      "name": "iPhone 16e",
+      "family": "iPhone 16",
+      "year": 2025,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "frame": {
+        "style": "notch",
+        "cornerRadius": 47
+      },
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#f1f0ec"
+        },
+        {
+          "name": "Black",
+          "hex": "#2b2b2d"
+        }
+      ]
+    },
+    {
+      "id": "iphone-15-pro-max",
+      "name": "iPhone 15 Pro Max",
+      "family": "iPhone 15",
+      "year": 2023,
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "colors": [
+        {
+          "name": "Natural Titanium",
+          "hex": "#bcb6ab"
+        },
+        {
+          "name": "Blue Titanium",
+          "hex": "#3f4a5b"
+        },
+        {
+          "name": "White Titanium",
+          "hex": "#eeede8"
+        },
+        {
+          "name": "Black Titanium",
+          "hex": "#3b3b3c"
+        }
+      ]
+    },
+    {
+      "id": "iphone-15-pro",
+      "name": "iPhone 15 Pro",
+      "family": "iPhone 15",
+      "year": 2023,
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "colors": [
+        {
+          "name": "Natural Titanium",
+          "hex": "#bcb6ab"
+        },
+        {
+          "name": "Blue Titanium",
+          "hex": "#3f4a5b"
+        },
+        {
+          "name": "White Titanium",
+          "hex": "#eeede8"
+        },
+        {
+          "name": "Black Titanium",
+          "hex": "#3b3b3c"
+        }
+      ]
+    },
+    {
+      "id": "iphone-15",
+      "name": "iPhone 15",
+      "family": "iPhone 15",
+      "year": 2023,
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "colors": [
+        {
+          "name": "Pink",
+          "hex": "#f3d9dd"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#f2eac4"
+        },
+        {
+          "name": "Green",
+          "hex": "#d6e4cf"
+        },
+        {
+          "name": "Blue",
+          "hex": "#d1e0ea"
+        },
+        {
+          "name": "Black",
+          "hex": "#3a3b3d"
+        }
+      ]
+    },
+    {
+      "id": "iphone-14-pro-max",
+      "name": "iPhone 14 Pro Max",
+      "family": "iPhone 14",
+      "year": 2022,
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "colors": [
+        {
+          "name": "Deep Purple",
+          "hex": "#594f63"
+        },
+        {
+          "name": "Gold",
+          "hex": "#f1e4c8"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e4e4e2"
+        },
+        {
+          "name": "Space Black",
+          "hex": "#3d3b3a"
+        }
+      ]
+    },
+    {
+      "id": "iphone-14",
+      "name": "iPhone 14",
+      "family": "iPhone 14",
+      "year": 2022,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "frame": {
+        "style": "notch",
+        "cornerRadius": 47
+      },
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#a0b4c7"
+        },
+        {
+          "name": "Purple",
+          "hex": "#e2d9ea"
+        },
+        {
+          "name": "Midnight",
+          "hex": "#232a31"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#f7f1ea"
+        },
+        {
+          "name": "(PRODUCT)RED",
+          "hex": "#bf0013"
+        }
+      ]
+    },
+    {
+      "id": "iphone-13-pro",
+      "name": "iPhone 13 Pro",
+      "family": "iPhone 13",
+      "year": 2021,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "frame": {
+        "style": "notch",
+        "cornerRadius": 47
+      },
+      "colors": [
+        {
+          "name": "Sierra Blue",
+          "hex": "#9db6cf"
+        },
+        {
+          "name": "Alpine Green",
+          "hex": "#576856"
+        },
+        {
+          "name": "Gold",
+          "hex": "#f1e4c8"
+        },
+        {
+          "name": "Graphite",
+          "hex": "#54524f"
+        }
+      ]
+    },
+    {
+      "id": "iphone-13-mini",
+      "name": "iPhone 13 mini",
+      "family": "iPhone 13",
+      "year": 2021,
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "frame": {
+        "style": "notch",
+        "cornerRadius": 44
+      },
+      "colors": [
+        {
+          "name": "Midnight",
+          "hex": "#232a31"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#f7f1ea"
+        },
+        {
+          "name": "Pink",
+          "hex": "#f6d9d4"
+        },
+        {
+          "name": "Blue",
+          "hex": "#2f4a63"
+        }
+      ]
+    },
+    {
+      "id": "iphone-se-3",
+      "name": "iPhone SE",
+      "family": "iPhone SE",
+      "year": 2022,
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "devicePixelRatio": 2,
+      "frame": {
+        "style": "home-button",
+        "cornerRadius": 0,
+        "bezel": 14
+      },
+      "colors": [
+        {
+          "name": "Midnight",
+          "hex": "#232a31"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#f7f1ea"
+        },
+        {
+          "name": "(PRODUCT)RED",
+          "hex": "#bf0013"
+        }
+      ]
+    }
+  ]
+}

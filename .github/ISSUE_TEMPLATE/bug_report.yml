@@ -1,0 +1,32 @@
+name: Bug report
+description: Something doesn't work the way it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page
+      description: The site you were previewing, if it's public.
+  - type: input
+    id: device
+    attributes:
+      label: Device(s) in the preview
+      placeholder: iPhone 18 Pro, MacBook Air 13" (M5)
+  - type: input
+    id: versions
+    attributes:
+      label: EveryScreen and Chrome versions
+      placeholder: EveryScreen 1.0.0, Chrome 142, macOS 26
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot or console errors

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EveryScreen: see your site on every screen</title>
+  <meta name="description" content="A free, open-source Chrome extension. Click it on any page, including localhost, and see that page on an iPhone, Android phone, iPad, MacBook, Windows laptop, TV or watch." />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+  <meta property="og:title" content="EveryScreen" />
+  <meta property="og:description" content="See your site on every screen. Free Chrome extension." />
+  <meta property="og:image" content="/img/hero.webp" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/mark.png" alt="" width="28" height="28" />EveryScreen</a>
+      <nav class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#devices">Devices</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/PRODHOSH/everyscreen">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero wrap">
+      <span class="eyebrow">Free Chrome extension · Open source</span>
+      <h1>See your site on<br />every screen.</h1>
+      <p class="lede">You built it on a laptop. Your visitors are on phones, tablets, big monitors and TVs. Click EveryScreen on any page, localhost included, and check it on all of them in seconds.</p>
+      <div class="cta">
+        <!-- Replace with the Chrome Web Store listing URL once it's live. -->
+        <a class="btn btn-primary" href="https://github.com/PRODHOSH/everyscreen/releases/latest">Add to Chrome</a>
+        <a class="btn btn-ghost" href="https://github.com/PRODHOSH/everyscreen">View source</a>
+      </div>
+      <p class="note">No account. No tracking. Works offline.</p>
+      <img class="shot" src="/img/hero.webp" width="1440" height="900" alt="A Wikipedia article shown inside a MacBook Pro frame by EveryScreen, with the toolbar on the right" />
+    </div>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>Three clicks, no setup</h2>
+        <p class="section-lede">There's no separate app and nothing to configure. EveryScreen opens right on top of the page you're looking at.</p>
+        <div class="steps">
+          <div class="step"><span class="n">01</span><b>Open your page</b><span>Your production site, a staging URL or <code>localhost:3000</code>. Anything Chrome can open.</span></div>
+          <div class="step"><span class="n">02</span><b>Click EveryScreen</b><span>The page appears inside a real-size device. The page underneath stays exactly where you left it.</span></div>
+          <div class="step"><span class="n">03</span><b>Switch, compare, capture</b><span>Pick another device, put up to four side by side, rotate, take a screenshot or record a video.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h3>Real sizes, not guesses</h3>
+            <p>Each device opens at its actual CSS viewport, with its pixel ratio and user agent. Servers send the phone layout, and your media queries fire the way they do on the real thing.</p>
+            <p>The status bar, Mac menu bar and Windows taskbar take their space too, so an iPhone 17 Pro gives your page 402×820, just like Safari does.</p>
+          </div>
+          <img src="/img/compare.webp" width="1512" height="900" loading="lazy" alt="iPhone 18 Pro, Galaxy S26 Ultra and iPad Pro side by side showing the same page" />
+        </div>
+        <div class="split flip">
+          <div>
+            <h3>100 devices in their real colours</h3>
+            <p>Burgundy iPhone 18 Pro, Citrus MacBook Neo, every iMac colour. The latest iPhones, iPhone Duo folded and unfolded, Galaxy, Pixel, OnePlus, Xiaomi, Nothing, Oppo and vivo phones, every current iPad, Android tablets, MacBook Neo, Air and Pro, Windows laptops, iMac, monitors, TVs and watches.</p>
+            <p>Missing one? Build it in a minute and share it with your team as a JSON file.</p>
+          </div>
+          <img src="/img/picker.webp" width="1512" height="900" loading="lazy" alt="The EveryScreen device picker with tiles for each phone model" />
+        </div>
+        <div class="split">
+          <div>
+            <h3>Foldables that fold, watches with real bands</h3>
+            <p>Fold iPhone Duo and Galaxy Z Fold8 shut like a book. Try every Apple Watch band. Check a dashboard on Apple HomeView or an Echo Show.</p>
+          </div>
+          <img src="/img/watch.webp" width="1512" height="900" loading="lazy" alt="Apple Watch Ultra 4 with an Alpine Loop, Series 12 and Apple HomeView" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>The things you actually need</h2>
+        <p class="section-lede">Built for people who ship websites, with honest limits written down.</p>
+        <div class="grid">
+          <div class="cell"><b>Works on blocked sites</b><span>Pages that refuse to be embedded still open in the device frame, only inside EveryScreen's own view.</span></div>
+          <div class="cell"><b>Up to four devices</b><span>Side by side, with links and scrolling kept in step across all of them.</span></div>
+          <div class="cell"><b>Screenshots</b><span>The visible screen or the full page, with or without the frame, in PNG or JPEG.</span></div>
+          <div class="cell"><b>Screen recording</b><span>Record a device as a WebM video, cropped to the frame.</span></div>
+          <div class="cell"><b>Touch feel</b><span>A finger-sized cursor and drag-to-scroll on phones and tablets.</span></div>
+          <div class="cell"><b>Keyboard first</b><span>D for devices, R to rotate, S to capture, Esc to close. Every action has a key.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="devices">
+      <div class="wrap">
+        <h2>On the list today</h2>
+        <p class="section-lede">Apple sizes come from Apple's published specs. Others are worked out from the panel and default scaling, and are marked as estimates in the app.</p>
+        <div class="devices">
+          <span>iPhone 18 Pro Max</span><span>iPhone 18 Pro</span><span>iPhone Duo</span><span>iPhone 17 / Air / 16 / 15 / SE</span><span>Galaxy S26 Ultra</span><span>Galaxy Z Fold8 &amp; Flip8</span><span>Pixel 11 Pro</span><span>OnePlus 15</span><span>Xiaomi 17 Ultra</span><span>Nothing Phone (3)</span><span>Oppo Find X9 Pro</span><span>vivo X300 Pro</span><span>razr ultra</span><span>iPad Pro, Air, mini</span><span>Galaxy Tab S11</span><span>Surface Pro</span><span>MacBook Neo</span><span>MacBook Air M5</span><span>MacBook Pro 14 &amp; 16</span><span>Dell XPS 13</span><span>ThinkPad X1 Carbon</span><span>Surface Laptop</span><span>iMac 24″</span><span>Studio Display</span><span>Ultra-wide monitors</span><span>Samsung &amp; LG TVs</span><span>Apple Watch Ultra 3</span><span>Galaxy Watch8</span><span>Smart displays</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <details><summary>Will I have to sign in again inside the phone?</summary><p>No. The preview is part of the page you're on, so the site sees your normal session.</p></details>
+        <details><summary>Does it stay on when I go to another page?</summary><p>Yes. Type a new address or click a link and EveryScreen comes back on the new page with the same devices. Press × when you're done.</p></details>
+        <details><summary>Does it work with localhost?</summary><p>Yes. Open your dev server in a tab and click EveryScreen. Hot reload keeps working inside the device.</p></details>
+        <details><summary>Is it the same as testing on a real phone?</summary><p>For layout, very close: the viewport, pixel ratio, user agent and touch support match the device. It still runs on Chrome's engine, so Safari-only rendering bugs and real device performance need a real device.</p></details>
+        <details><summary>What does it do with my data?</summary><p>Nothing leaves your computer. There's no account, no analytics and no server. Settings are stored in Chrome. Read the <a href="/privacy">privacy policy</a>.</p></details>
+        <details><summary>Why does Chrome say it can "read and change data on all websites"?</summary><p>To show a site inside a device frame, EveryScreen has to lift the "don't embed me" headers many sites send, and that needs access to whichever site the preview ends up on. It only does this inside its own preview frames, after you click its button, and never reads, stores or sends what's on the page. The code is open if you want to check.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes, and the code is MIT-licensed on GitHub. Contributions and device requests are welcome.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>EveryScreen · MIT licensed</span>
+      <span><a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="https://github.com/PRODHOSH/everyscreen">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/PRODHOSH/everyscreen/issues">Report a problem</a></span>
+    </div>
+  </footer>
+</body>
+</html>

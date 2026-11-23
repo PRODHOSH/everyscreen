@@ -1,0 +1,5 @@
+# Cloudflare Pages project for the marketing site (static files in ./site).
+# Deploy: npx wrangler pages deploy  (or let .github/workflows/deploy-site.yml do it)
+name = "everyscreen"
+pages_build_output_dir = "./site"
+compatibility_date = "2026-11-01"

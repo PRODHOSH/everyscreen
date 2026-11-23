@@ -1,0 +1,427 @@
+{
+  "family": "Tablet",
+  "manufacturer": "Various",
+  "category": "tablet",
+  "defaults": {
+    "orientations": [
+      "portrait",
+      "landscape"
+    ],
+    "defaultOrientation": "portrait",
+    "touch": true,
+    "userAgent": "android-chrome-tablet",
+    "frame": {
+      "style": "tablet",
+      "cornerRadius": 18,
+      "bezel": 18
+    },
+    "specConfidence": "estimated",
+    "kind": "browser"
+  },
+  "devices": [
+    {
+      "id": "ipad-pro-13",
+      "name": "iPad Pro 13\"",
+      "manufacturer": "Apple",
+      "family": "iPad",
+      "year": 2025,
+      "viewport": {
+        "width": 1032,
+        "height": 1376
+      },
+      "devicePixelRatio": 2,
+      "userAgent": "ipados-safari",
+      "specConfidence": "verified",
+      "colors": [
+        {
+          "name": "Space Black",
+          "hex": "#2e2e30"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        }
+      ],
+      "minLayoutWidth": 1024
+    },
+    {
+      "id": "ipad-pro-11",
+      "name": "iPad Pro 11\"",
+      "manufacturer": "Apple",
+      "family": "iPad",
+      "year": 2025,
+      "viewport": {
+        "width": 834,
+        "height": 1210
+      },
+      "devicePixelRatio": 2,
+      "userAgent": "ipados-safari",
+      "specConfidence": "verified",
+      "colors": [
+        {
+          "name": "Space Black",
+          "hex": "#2e2e30"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        }
+      ],
+      "minLayoutWidth": 1024
+    },
+    {
+      "id": "ipad-air-13",
+      "name": "iPad Air 13\"",
+      "manufacturer": "Apple",
+      "family": "iPad",
+      "year": 2025,
+      "viewport": {
+        "width": 1024,
+        "height": 1366
+      },
+      "devicePixelRatio": 2,
+      "userAgent": "ipados-safari",
+      "specConfidence": "verified",
+      "frame": {
+        "bezel": 20
+      },
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#a9bed3"
+        },
+        {
+          "name": "Purple",
+          "hex": "#bdb3d4"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#ece5d8"
+        },
+        {
+          "name": "Space Gray",
+          "hex": "#5f6064"
+        }
+      ],
+      "minLayoutWidth": 1024
+    },
+    {
+      "id": "ipad-air-11",
+      "name": "iPad Air 11\"",
+      "manufacturer": "Apple",
+      "family": "iPad",
+      "year": 2025,
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "devicePixelRatio": 2,
+      "userAgent": "ipados-safari",
+      "specConfidence": "verified",
+      "frame": {
+        "bezel": 20
+      },
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#a9bed3"
+        },
+        {
+          "name": "Purple",
+          "hex": "#bdb3d4"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#ece5d8"
+        },
+        {
+          "name": "Space Gray",
+          "hex": "#5f6064"
+        }
+      ],
+      "minLayoutWidth": 1024
+    },
+    {
+      "id": "ipad-a16",
+      "name": "iPad 11\" (A16)",
+      "manufacturer": "Apple",
+      "family": "iPad",
+      "year": 2025,
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "devicePixelRatio": 2,
+      "userAgent": "ipados-safari",
+      "specConfidence": "verified",
+      "frame": {
+        "bezel": 22
+      },
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#9fc2e0"
+        },
+        {
+          "name": "Pink",
+          "hex": "#f0c4cf"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#f3dd88"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        }
+      ],
+      "minLayoutWidth": 1024
+    },
+    {
+      "id": "ipad-mini",
+      "name": "iPad mini",
+      "manufacturer": "Apple",
+      "family": "iPad",
+      "year": 2024,
+      "viewport": {
+        "width": 744,
+        "height": 1133
+      },
+      "devicePixelRatio": 2,
+      "userAgent": "ipados-safari",
+      "specConfidence": "verified",
+      "frame": {
+        "cornerRadius": 21
+      },
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#a9bed3"
+        },
+        {
+          "name": "Purple",
+          "hex": "#bdb3d4"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#ece5d8"
+        },
+        {
+          "name": "Space Gray",
+          "hex": "#5f6064"
+        }
+      ],
+      "minLayoutWidth": 1024
+    },
+    {
+      "id": "galaxy-tab-s11-ultra",
+      "name": "Galaxy Tab S11 Ultra",
+      "manufacturer": "Samsung",
+      "family": "Android tablets",
+      "year": 2025,
+      "viewport": {
+        "width": 821,
+        "height": 1316
+      },
+      "devicePixelRatio": 2.25,
+      "defaultOrientation": "landscape",
+      "frame": {
+        "bezel": 12
+      },
+      "colors": [
+        {
+          "name": "Gray",
+          "hex": "#5b5d61"
+        },
+        {
+          "name": "Silver",
+          "hex": "#dcdddf"
+        }
+      ]
+    },
+    {
+      "id": "galaxy-tab-s10-fe",
+      "name": "Galaxy Tab S10 FE",
+      "manufacturer": "Samsung",
+      "family": "Android tablets",
+      "year": 2025,
+      "viewport": {
+        "width": 800,
+        "height": 1280
+      },
+      "devicePixelRatio": 1.8,
+      "defaultOrientation": "landscape",
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#a9c0d9"
+        },
+        {
+          "name": "Gray",
+          "hex": "#5b5d61"
+        },
+        {
+          "name": "Silver",
+          "hex": "#dcdddf"
+        }
+      ]
+    },
+    {
+      "id": "galaxy-tab-a9-plus",
+      "name": "Galaxy Tab A9+",
+      "manufacturer": "Samsung",
+      "family": "Android tablets",
+      "year": 2023,
+      "viewport": {
+        "width": 800,
+        "height": 1280
+      },
+      "devicePixelRatio": 1.5,
+      "defaultOrientation": "landscape",
+      "frame": {
+        "bezel": 22
+      },
+      "colors": [
+        {
+          "name": "Graphite",
+          "hex": "#3a3b3e"
+        },
+        {
+          "name": "Silver",
+          "hex": "#dcdddf"
+        },
+        {
+          "name": "Navy",
+          "hex": "#2b3550"
+        }
+      ]
+    },
+    {
+      "id": "pixel-tablet",
+      "name": "Pixel Tablet",
+      "manufacturer": "Google",
+      "family": "Android tablets",
+      "year": 2023,
+      "viewport": {
+        "width": 800,
+        "height": 1280
+      },
+      "devicePixelRatio": 2,
+      "defaultOrientation": "landscape",
+      "frame": {
+        "bezel": 24
+      },
+      "colors": [
+        {
+          "name": "Porcelain",
+          "hex": "#ece6dd"
+        },
+        {
+          "name": "Hazel",
+          "hex": "#6d6f63"
+        }
+      ]
+    },
+    {
+      "id": "xiaomi-pad-7",
+      "name": "Xiaomi Pad 7",
+      "manufacturer": "Xiaomi",
+      "family": "Android tablets",
+      "year": 2024,
+      "viewport": {
+        "width": 854,
+        "height": 1280
+      },
+      "devicePixelRatio": 2.5,
+      "defaultOrientation": "landscape",
+      "colors": [
+        {
+          "name": "Graphite Gray",
+          "hex": "#3d3e41"
+        },
+        {
+          "name": "Sage Green",
+          "hex": "#a8b59c"
+        }
+      ]
+    },
+    {
+      "id": "oneplus-pad-3",
+      "name": "OnePlus Pad 3",
+      "manufacturer": "OnePlus",
+      "family": "Android tablets",
+      "year": 2025,
+      "viewport": {
+        "width": 848,
+        "height": 1200
+      },
+      "devicePixelRatio": 2.5,
+      "defaultOrientation": "landscape",
+      "colors": [
+        {
+          "name": "Frosted Silver",
+          "hex": "#d7d9dc"
+        },
+        {
+          "name": "Storm Blue",
+          "hex": "#3e4c63"
+        }
+      ]
+    },
+    {
+      "id": "lenovo-tab-p12",
+      "name": "Lenovo Tab P12",
+      "manufacturer": "Lenovo",
+      "family": "Android tablets",
+      "year": 2023,
+      "viewport": {
+        "width": 920,
+        "height": 1472
+      },
+      "devicePixelRatio": 2,
+      "defaultOrientation": "landscape",
+      "colors": [
+        {
+          "name": "Storm Grey",
+          "hex": "#56585c"
+        }
+      ]
+    },
+    {
+      "id": "surface-pro",
+      "name": "Surface Pro 13\"",
+      "manufacturer": "Microsoft",
+      "family": "Windows tablets",
+      "year": 2024,
+      "viewport": {
+        "width": 960,
+        "height": 1440
+      },
+      "devicePixelRatio": 2,
+      "userAgent": "windows-chrome",
+      "defaultOrientation": "landscape",
+      "frame": {
+        "cornerRadius": 10,
+        "bezel": 16
+      },
+      "colors": [
+        {
+          "name": "Platinum",
+          "hex": "#d9d9d7"
+        },
+        {
+          "name": "Black",
+          "hex": "#262628"
+        },
+        {
+          "name": "Sapphire",
+          "hex": "#2f4a6b"
+        },
+        {
+          "name": "Dune",
+          "hex": "#a99a86"
+        }
+      ]
+    }
+  ]
+}

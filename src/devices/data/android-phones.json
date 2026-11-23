@@ -1,0 +1,699 @@
+{
+  "family": "Android",
+  "manufacturer": "Various",
+  "category": "phone",
+  "defaults": {
+    "orientations": [
+      "portrait",
+      "landscape"
+    ],
+    "defaultOrientation": "portrait",
+    "touch": true,
+    "userAgent": "android-chrome-mobile",
+    "frame": {
+      "style": "punch-hole",
+      "cornerRadius": 36,
+      "bezel": 9
+    },
+    "specConfidence": "estimated",
+    "kind": "browser"
+  },
+  "devices": [
+    {
+      "id": "galaxy-s26-ultra",
+      "name": "Galaxy S26 Ultra",
+      "manufacturer": "Samsung",
+      "family": "Samsung",
+      "year": 2026,
+      "viewport": {
+        "width": 412,
+        "height": 891
+      },
+      "devicePixelRatio": 3.5,
+      "frame": {
+        "cornerRadius": 24
+      },
+      "colors": [
+        {
+          "name": "Cobalt Violet",
+          "hex": "#4a3f72"
+        },
+        {
+          "name": "Sky Blue",
+          "hex": "#bdd3e6"
+        },
+        {
+          "name": "White",
+          "hex": "#eeeeec"
+        },
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ]
+    },
+    {
+      "id": "galaxy-s26-plus",
+      "name": "Galaxy S26+",
+      "manufacturer": "Samsung",
+      "family": "Samsung",
+      "year": 2026,
+      "viewport": {
+        "width": 384,
+        "height": 832
+      },
+      "devicePixelRatio": 3.75,
+      "colors": [
+        {
+          "name": "Cobalt Violet",
+          "hex": "#4a3f72"
+        },
+        {
+          "name": "Sky Blue",
+          "hex": "#bdd3e6"
+        },
+        {
+          "name": "White",
+          "hex": "#eeeeec"
+        },
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ]
+    },
+    {
+      "id": "galaxy-s26",
+      "name": "Galaxy S26",
+      "manufacturer": "Samsung",
+      "family": "Samsung",
+      "year": 2026,
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "devicePixelRatio": 3,
+      "colors": [
+        {
+          "name": "Cobalt Violet",
+          "hex": "#4a3f72"
+        },
+        {
+          "name": "Sky Blue",
+          "hex": "#bdd3e6"
+        },
+        {
+          "name": "White",
+          "hex": "#eeeeec"
+        },
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ]
+    },
+    {
+      "id": "galaxy-z-fold8",
+      "name": "Galaxy Z Fold8",
+      "manufacturer": "Samsung",
+      "family": "Samsung",
+      "year": 2026,
+      "viewport": {
+        "width": 933,
+        "height": 704
+      },
+      "devicePixelRatio": 2.625,
+      "frame": {
+        "style": "foldable",
+        "cornerRadius": 20,
+        "bezel": 10
+      },
+      "fold": {
+        "viewport": {
+          "width": 475,
+          "height": 751
+        },
+        "frame": {
+          "cornerRadius": 28
+        }
+      },
+      "colors": [
+        {
+          "name": "Graphite",
+          "hex": "#3a3b3e"
+        },
+        {
+          "name": "Cream",
+          "hex": "#ebe2d2"
+        },
+        {
+          "name": "Lavender",
+          "hex": "#c4b7d9"
+        },
+        {
+          "name": "Pistachio",
+          "hex": "#c6d4b6"
+        }
+      ],
+      "note": "Opens like a book into a wide 4:3 screen. Inner screen 2448×1848, cover screen 1248×1972.",
+      "defaultOrientation": "landscape"
+    },
+    {
+      "id": "galaxy-z-flip8",
+      "name": "Galaxy Z Flip8",
+      "manufacturer": "Samsung",
+      "family": "Samsung",
+      "year": 2026,
+      "viewport": {
+        "width": 412,
+        "height": 960
+      },
+      "devicePixelRatio": 2.625,
+      "frame": {
+        "cornerRadius": 32
+      },
+      "colors": [
+        {
+          "name": "Blue Shadow",
+          "hex": "#34465f"
+        },
+        {
+          "name": "Coralred",
+          "hex": "#df5a4e"
+        },
+        {
+          "name": "Jetblack",
+          "hex": "#1c1c1e"
+        }
+      ]
+    },
+    {
+      "id": "galaxy-s25-ultra",
+      "name": "Galaxy S25 Ultra",
+      "manufacturer": "Samsung",
+      "family": "Samsung",
+      "year": 2025,
+      "viewport": {
+        "width": 412,
+        "height": 891
+      },
+      "devicePixelRatio": 3.5,
+      "frame": {
+        "cornerRadius": 22
+      },
+      "colors": [
+        {
+          "name": "Titanium Silverblue",
+          "hex": "#9fb0c3"
+        },
+        {
+          "name": "Titanium Gray",
+          "hex": "#8d8b87"
+        },
+        {
+          "name": "Titanium Whitesilver",
+          "hex": "#e5e4e0"
+        },
+        {
+          "name": "Titanium Black",
+          "hex": "#2e2f31"
+        }
+      ]
+    },
+    {
+      "id": "galaxy-a57",
+      "name": "Galaxy A57",
+      "manufacturer": "Samsung",
+      "family": "Samsung",
+      "year": 2026,
+      "viewport": {
+        "width": 412,
+        "height": 891
+      },
+      "devicePixelRatio": 2.625,
+      "colors": [
+        {
+          "name": "Awesome Lightgray",
+          "hex": "#d9d9db"
+        },
+        {
+          "name": "Awesome Navy",
+          "hex": "#2b3550"
+        }
+      ]
+    },
+    {
+      "id": "pixel-11-pro-xl",
+      "name": "Pixel 11 Pro XL",
+      "manufacturer": "Google",
+      "family": "Google Pixel",
+      "year": 2026,
+      "viewport": {
+        "width": 448,
+        "height": 998
+      },
+      "devicePixelRatio": 3,
+      "frame": {
+        "cornerRadius": 44,
+        "bezel": 11
+      },
+      "colors": [
+        {
+          "name": "Canyon",
+          "hex": "#d7a68e"
+        },
+        {
+          "name": "Olive",
+          "hex": "#6f7458"
+        },
+        {
+          "name": "Fog",
+          "hex": "#c9d6e0"
+        },
+        {
+          "name": "Obsidian",
+          "hex": "#2b2c2e"
+        }
+      ]
+    },
+    {
+      "id": "pixel-11-pro",
+      "name": "Pixel 11 Pro",
+      "manufacturer": "Google",
+      "family": "Google Pixel",
+      "year": 2026,
+      "viewport": {
+        "width": 427,
+        "height": 952
+      },
+      "devicePixelRatio": 3,
+      "frame": {
+        "cornerRadius": 44,
+        "bezel": 11
+      },
+      "colors": [
+        {
+          "name": "Canyon",
+          "hex": "#d7a68e"
+        },
+        {
+          "name": "Olive",
+          "hex": "#6f7458"
+        },
+        {
+          "name": "Fog",
+          "hex": "#c9d6e0"
+        },
+        {
+          "name": "Obsidian",
+          "hex": "#2b2c2e"
+        }
+      ]
+    },
+    {
+      "id": "pixel-10-pro",
+      "name": "Pixel 10 Pro",
+      "manufacturer": "Google",
+      "family": "Google Pixel",
+      "year": 2025,
+      "viewport": {
+        "width": 427,
+        "height": 952
+      },
+      "devicePixelRatio": 3,
+      "frame": {
+        "cornerRadius": 44,
+        "bezel": 11
+      },
+      "colors": [
+        {
+          "name": "Moonstone",
+          "hex": "#8e98a3"
+        },
+        {
+          "name": "Jade",
+          "hex": "#b9d3c4"
+        },
+        {
+          "name": "Porcelain",
+          "hex": "#ece6dd"
+        },
+        {
+          "name": "Obsidian",
+          "hex": "#2b2c2e"
+        }
+      ]
+    },
+    {
+      "id": "pixel-10",
+      "name": "Pixel 10",
+      "manufacturer": "Google",
+      "family": "Google Pixel",
+      "year": 2025,
+      "viewport": {
+        "width": 412,
+        "height": 923
+      },
+      "devicePixelRatio": 2.625,
+      "frame": {
+        "cornerRadius": 44,
+        "bezel": 11
+      },
+      "colors": [
+        {
+          "name": "Indigo",
+          "hex": "#3d4f8a"
+        },
+        {
+          "name": "Lemongrass",
+          "hex": "#d8de7d"
+        },
+        {
+          "name": "Frost",
+          "hex": "#d7e2ea"
+        },
+        {
+          "name": "Obsidian",
+          "hex": "#2b2c2e"
+        }
+      ]
+    },
+    {
+      "id": "pixel-10a",
+      "name": "Pixel 10a",
+      "manufacturer": "Google",
+      "family": "Google Pixel",
+      "year": 2026,
+      "viewport": {
+        "width": 412,
+        "height": 923
+      },
+      "devicePixelRatio": 2.625,
+      "frame": {
+        "cornerRadius": 36,
+        "bezel": 13
+      },
+      "colors": [
+        {
+          "name": "Obsidian",
+          "hex": "#2b2c2e"
+        },
+        {
+          "name": "Porcelain",
+          "hex": "#ece6dd"
+        }
+      ]
+    },
+    {
+      "id": "oneplus-15",
+      "name": "OnePlus 15",
+      "manufacturer": "OnePlus",
+      "family": "OnePlus",
+      "year": 2025,
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "devicePixelRatio": 3,
+      "colors": [
+        {
+          "name": "Sand Storm",
+          "hex": "#c9b79c"
+        },
+        {
+          "name": "Ultra Violet",
+          "hex": "#6e5aa6"
+        },
+        {
+          "name": "Infinite Black",
+          "hex": "#1d1d1f"
+        }
+      ]
+    },
+    {
+      "id": "oneplus-13",
+      "name": "OnePlus 13",
+      "manufacturer": "OnePlus",
+      "family": "OnePlus",
+      "year": 2025,
+      "viewport": {
+        "width": 412,
+        "height": 905
+      },
+      "devicePixelRatio": 3.5,
+      "colors": [
+        {
+          "name": "Midnight Ocean",
+          "hex": "#1f3150"
+        },
+        {
+          "name": "Arctic Dawn",
+          "hex": "#e8e6e3"
+        },
+        {
+          "name": "Black Eclipse",
+          "hex": "#1c1c1e"
+        }
+      ]
+    },
+    {
+      "id": "oneplus-nord-5",
+      "name": "OnePlus Nord 5",
+      "manufacturer": "OnePlus",
+      "family": "OnePlus",
+      "year": 2025,
+      "viewport": {
+        "width": 412,
+        "height": 919
+      },
+      "devicePixelRatio": 2.625,
+      "colors": [
+        {
+          "name": "Marble Sands",
+          "hex": "#e6e0d6"
+        },
+        {
+          "name": "Phantom Grey",
+          "hex": "#3d3e41"
+        }
+      ]
+    },
+    {
+      "id": "xiaomi-17-ultra",
+      "name": "Xiaomi 17 Ultra",
+      "manufacturer": "Xiaomi",
+      "family": "Xiaomi",
+      "year": 2026,
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "devicePixelRatio": 3.5,
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        },
+        {
+          "name": "White",
+          "hex": "#eeeeec"
+        },
+        {
+          "name": "Green",
+          "hex": "#5d6b55"
+        }
+      ]
+    },
+    {
+      "id": "xiaomi-17",
+      "name": "Xiaomi 17",
+      "manufacturer": "Xiaomi",
+      "family": "Xiaomi",
+      "year": 2025,
+      "viewport": {
+        "width": 393,
+        "height": 873
+      },
+      "devicePixelRatio": 3,
+      "colors": [
+        {
+          "name": "Ice Blue",
+          "hex": "#cfe0ea"
+        },
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        },
+        {
+          "name": "White",
+          "hex": "#eeeeec"
+        }
+      ]
+    },
+    {
+      "id": "redmi-note-15-pro",
+      "name": "Redmi Note 15 Pro",
+      "manufacturer": "Xiaomi",
+      "family": "Xiaomi",
+      "year": 2026,
+      "viewport": {
+        "width": 393,
+        "height": 873
+      },
+      "devicePixelRatio": 3,
+      "colors": [
+        {
+          "name": "Midnight Black",
+          "hex": "#1f1f21"
+        },
+        {
+          "name": "Glacier Blue",
+          "hex": "#bcd2e2"
+        }
+      ]
+    },
+    {
+      "id": "nothing-phone-3",
+      "name": "Nothing Phone (3)",
+      "manufacturer": "Nothing",
+      "family": "Nothing",
+      "year": 2025,
+      "viewport": {
+        "width": 420,
+        "height": 933
+      },
+      "devicePixelRatio": 3,
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#ededeb"
+        },
+        {
+          "name": "Black",
+          "hex": "#1d1d1f"
+        }
+      ]
+    },
+    {
+      "id": "nothing-phone-3a",
+      "name": "Nothing Phone (3a)",
+      "manufacturer": "Nothing",
+      "family": "Nothing",
+      "year": 2025,
+      "viewport": {
+        "width": 412,
+        "height": 910
+      },
+      "devicePixelRatio": 2.625,
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#ededeb"
+        },
+        {
+          "name": "Black",
+          "hex": "#1d1d1f"
+        },
+        {
+          "name": "Blue",
+          "hex": "#5876b5"
+        }
+      ]
+    },
+    {
+      "id": "oppo-find-x9-pro",
+      "name": "Oppo Find X9 Pro",
+      "manufacturer": "Oppo",
+      "family": "Oppo & vivo",
+      "year": 2025,
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "devicePixelRatio": 3,
+      "colors": [
+        {
+          "name": "Titanium Charcoal",
+          "hex": "#3a3b3d"
+        },
+        {
+          "name": "Silk White",
+          "hex": "#efeeea"
+        }
+      ]
+    },
+    {
+      "id": "vivo-x300-pro",
+      "name": "vivo X300 Pro",
+      "manufacturer": "vivo",
+      "family": "Oppo & vivo",
+      "year": 2025,
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "devicePixelRatio": 3,
+      "colors": [
+        {
+          "name": "Dune Gold",
+          "hex": "#cdb48f"
+        },
+        {
+          "name": "Phantom Black",
+          "hex": "#1d1d1f"
+        }
+      ]
+    },
+    {
+      "id": "motorola-razr-ultra",
+      "name": "Motorola razr ultra",
+      "manufacturer": "Motorola",
+      "family": "Motorola",
+      "year": 2025,
+      "viewport": {
+        "width": 412,
+        "height": 1004
+      },
+      "devicePixelRatio": 2.625,
+      "frame": {
+        "cornerRadius": 30
+      },
+      "colors": [
+        {
+          "name": "Scarab",
+          "hex": "#3d4a3b"
+        },
+        {
+          "name": "Mountain Trail",
+          "hex": "#8a6a4c"
+        },
+        {
+          "name": "Rio Red",
+          "hex": "#b0333a"
+        }
+      ]
+    },
+    {
+      "id": "moto-g-power",
+      "name": "Moto G Power",
+      "manufacturer": "Motorola",
+      "family": "Motorola",
+      "year": 2025,
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "devicePixelRatio": 2.625,
+      "colors": [
+        {
+          "name": "Slate Gray",
+          "hex": "#5b6066"
+        },
+        {
+          "name": "Gibraltar Sea",
+          "hex": "#2d4a5c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1060 @@
+{
+  "family": "TV & home",
+  "manufacturer": "Various",
+  "category": "display",
+  "defaults": {
+    "devicePixelRatio": 1,
+    "orientations": [
+      "landscape"
+    ],
+    "defaultOrientation": "landscape",
+    "touch": false,
+    "userAgent": "smart-tv",
+    "frame": {
+      "style": "tv",
+      "cornerRadius": 0,
+      "bezel": 8
+    },
+    "specConfidence": "estimated",
+    "kind": "browser"
+  },
+  "devices": [
+    {
+      "id": "tv-samsung-tizen",
+      "name": "Samsung Smart TV",
+      "manufacturer": "Samsung",
+      "family": "TV",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#18181a"
+        }
+      ],
+      "note": "Tizen browser at 1080p. Most TV browsers lay pages out at 1080p even on 4K panels."
+    },
+    {
+      "id": "tv-lg-webos",
+      "name": "LG webOS TV",
+      "manufacturer": "LG",
+      "family": "TV",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frame": {
+        "bezel": 6
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#18181a"
+        }
+      ]
+    },
+    {
+      "id": "tv-google",
+      "name": "Google TV",
+      "manufacturer": "Google",
+      "family": "TV",
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "devicePixelRatio": 2,
+      "userAgent": "linux-chrome",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#18181a"
+        }
+      ],
+      "note": "Android-based TVs often lay pages out at 960×540 and upscale.",
+      "minLayoutWidth": 1024
+    },
+    {
+      "id": "apple-watch-ultra-4",
+      "name": "Apple Watch Ultra 4",
+      "manufacturer": "Apple",
+      "family": "Watch",
+      "year": 2026,
+      "viewport": {
+        "width": 211,
+        "height": 257
+      },
+      "frame": {
+        "style": "watch",
+        "cornerRadius": 38,
+        "bezel": 15
+      },
+      "colors": [
+        {
+          "name": "Natural",
+          "hex": "#c9c3b8"
+        },
+        {
+          "name": "Black",
+          "hex": "#2a2a2b"
+        }
+      ],
+      "bands": [
+        {
+          "name": "Alpine Loop",
+          "type": "alpine",
+          "colors": [
+            {
+              "name": "Desert",
+              "hex": "#c9a47e"
+            },
+            {
+              "name": "Dark Olive",
+              "hex": "#4c5138"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            }
+          ]
+        },
+        {
+          "name": "Trail Loop",
+          "type": "trail",
+          "colors": [
+            {
+              "name": "Dark Umber",
+              "hex": "#4a3a2e"
+            },
+            {
+              "name": "Sand",
+              "hex": "#d8c8ad"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            }
+          ]
+        },
+        {
+          "name": "Ocean Band",
+          "type": "ocean",
+          "colors": [
+            {
+              "name": "Translucent Gray",
+              "hex": "#8a8d91"
+            },
+            {
+              "name": "Translucent Kelp",
+              "hex": "#5f7d63"
+            },
+            {
+              "name": "Translucent Black",
+              "hex": "#2a2b2d"
+            }
+          ]
+        },
+        {
+          "name": "Titanium Milanese Loop",
+          "type": "milanese",
+          "colors": [
+            {
+              "name": "Natural",
+              "hex": "#c9c3b8"
+            },
+            {
+              "name": "Black",
+              "hex": "#2a2a2b"
+            }
+          ]
+        },
+        {
+          "name": "Sport Band",
+          "type": "sport",
+          "colors": [
+            {
+              "name": "Black",
+              "hex": "#1f1f21"
+            },
+            {
+              "name": "Navy Blue",
+              "hex": "#1f2b4a"
+            },
+            {
+              "name": "Magenta",
+              "hex": "#b0306a"
+            },
+            {
+              "name": "Olive",
+              "hex": "#6b6a45"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            },
+            {
+              "name": "Wildflower Blue",
+              "hex": "#7d8fc9"
+            },
+            {
+              "name": "Pale Succulent",
+              "hex": "#b9cdb3"
+            },
+            {
+              "name": "Sand",
+              "hex": "#d8c8ad"
+            }
+          ]
+        }
+      ],
+      "devicePixelRatio": 2,
+      "orientations": [
+        "portrait"
+      ],
+      "defaultOrientation": "portrait",
+      "touch": true,
+      "userAgent": "ios-safari",
+      "kind": "interface-preview",
+      "note": "49mm. Assumes the same screen as Ultra 3. watchOS opens links in a compact web view.",
+      "specConfidence": "estimated",
+      "minLayoutWidth": 320
+    },
+    {
+      "id": "apple-watch-12-46",
+      "name": "Apple Watch Series 12",
+      "manufacturer": "Apple",
+      "family": "Watch",
+      "year": 2026,
+      "viewport": {
+        "width": 208,
+        "height": 248
+      },
+      "frame": {
+        "style": "watch",
+        "cornerRadius": 44,
+        "bezel": 12
+      },
+      "colors": [
+        {
+          "name": "Jet Black",
+          "hex": "#202022"
+        },
+        {
+          "name": "Rose Gold",
+          "hex": "#e8c8bb"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        },
+        {
+          "name": "Space Gray",
+          "hex": "#5f6064"
+        }
+      ],
+      "bands": [
+        {
+          "name": "Sport Band",
+          "type": "sport",
+          "colors": [
+            {
+              "name": "Black",
+              "hex": "#1f1f21"
+            },
+            {
+              "name": "Navy Blue",
+              "hex": "#1f2b4a"
+            },
+            {
+              "name": "Magenta",
+              "hex": "#b0306a"
+            },
+            {
+              "name": "Olive",
+              "hex": "#6b6a45"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            },
+            {
+              "name": "Wildflower Blue",
+              "hex": "#7d8fc9"
+            },
+            {
+              "name": "Pale Succulent",
+              "hex": "#b9cdb3"
+            },
+            {
+              "name": "Sand",
+              "hex": "#d8c8ad"
+            }
+          ]
+        },
+        {
+          "name": "Sport Loop",
+          "type": "sport-loop",
+          "colors": [
+            {
+              "name": "Olive",
+              "hex": "#6b6a45"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            },
+            {
+              "name": "Limestone",
+              "hex": "#d9d3c4"
+            },
+            {
+              "name": "Magenta",
+              "hex": "#b0306a"
+            },
+            {
+              "name": "Chambray Blue",
+              "hex": "#7f94b5"
+            }
+          ]
+        },
+        {
+          "name": "Solo Loop",
+          "type": "solo",
+          "colors": [
+            {
+              "name": "Wildflower Blue",
+              "hex": "#7d8fc9"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            },
+            {
+              "name": "Olive",
+              "hex": "#6b6a45"
+            },
+            {
+              "name": "Navy Blue",
+              "hex": "#1f2b4a"
+            }
+          ]
+        },
+        {
+          "name": "Braided Solo Loop",
+          "type": "braided",
+          "colors": [
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            },
+            {
+              "name": "Navy Blue",
+              "hex": "#1f2b4a"
+            },
+            {
+              "name": "Sand",
+              "hex": "#d8c8ad"
+            }
+          ]
+        },
+        {
+          "name": "Milanese Loop",
+          "type": "milanese",
+          "colors": [
+            {
+              "name": "Natural",
+              "hex": "#c9c3b8"
+            },
+            {
+              "name": "Radiant Gold",
+              "hex": "#d8bf8e"
+            },
+            {
+              "name": "Dark Bronze",
+              "hex": "#5a4a3c"
+            },
+            {
+              "name": "Slate",
+              "hex": "#4a4b4f"
+            }
+          ]
+        },
+        {
+          "name": "Link Bracelet",
+          "type": "link",
+          "colors": [
+            {
+              "name": "Natural",
+              "hex": "#c9c3b8"
+            },
+            {
+              "name": "Radiant Gold",
+              "hex": "#d8bf8e"
+            },
+            {
+              "name": "Slate",
+              "hex": "#4a4b4f"
+            }
+          ]
+        }
+      ],
+      "devicePixelRatio": 2,
+      "orientations": [
+        "portrait"
+      ],
+      "defaultOrientation": "portrait",
+      "touch": true,
+      "userAgent": "ios-safari",
+      "kind": "interface-preview",
+      "note": "46mm. Assumes the same screen as Series 11. watchOS opens links in a compact web view.",
+      "specConfidence": "estimated",
+      "minLayoutWidth": 320
+    },
+    {
+      "id": "apple-watch-ultra-3",
+      "name": "Apple Watch Ultra 3",
+      "manufacturer": "Apple",
+      "family": "Watch",
+      "year": 2025,
+      "viewport": {
+        "width": 211,
+        "height": 257
+      },
+      "frame": {
+        "style": "watch",
+        "cornerRadius": 38,
+        "bezel": 15
+      },
+      "colors": [
+        {
+          "name": "Natural",
+          "hex": "#c9c3b8"
+        },
+        {
+          "name": "Black",
+          "hex": "#2a2a2b"
+        }
+      ],
+      "bands": [
+        {
+          "name": "Alpine Loop",
+          "type": "alpine",
+          "colors": [
+            {
+              "name": "Desert",
+              "hex": "#c9a47e"
+            },
+            {
+              "name": "Dark Olive",
+              "hex": "#4c5138"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            }
+          ]
+        },
+        {
+          "name": "Trail Loop",
+          "type": "trail",
+          "colors": [
+            {
+              "name": "Dark Umber",
+              "hex": "#4a3a2e"
+            },
+            {
+              "name": "Sand",
+              "hex": "#d8c8ad"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            }
+          ]
+        },
+        {
+          "name": "Ocean Band",
+          "type": "ocean",
+          "colors": [
+            {
+              "name": "Translucent Gray",
+              "hex": "#8a8d91"
+            },
+            {
+              "name": "Translucent Kelp",
+              "hex": "#5f7d63"
+            },
+            {
+              "name": "Translucent Black",
+              "hex": "#2a2b2d"
+            }
+          ]
+        },
+        {
+          "name": "Titanium Milanese Loop",
+          "type": "milanese",
+          "colors": [
+            {
+              "name": "Natural",
+              "hex": "#c9c3b8"
+            },
+            {
+              "name": "Black",
+              "hex": "#2a2a2b"
+            }
+          ]
+        },
+        {
+          "name": "Sport Band",
+          "type": "sport",
+          "colors": [
+            {
+              "name": "Black",
+              "hex": "#1f1f21"
+            },
+            {
+              "name": "Navy Blue",
+              "hex": "#1f2b4a"
+            },
+            {
+              "name": "Magenta",
+              "hex": "#b0306a"
+            },
+            {
+              "name": "Olive",
+              "hex": "#6b6a45"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            },
+            {
+              "name": "Wildflower Blue",
+              "hex": "#7d8fc9"
+            },
+            {
+              "name": "Pale Succulent",
+              "hex": "#b9cdb3"
+            },
+            {
+              "name": "Sand",
+              "hex": "#d8c8ad"
+            }
+          ]
+        }
+      ],
+      "devicePixelRatio": 2,
+      "orientations": [
+        "portrait"
+      ],
+      "defaultOrientation": "portrait",
+      "touch": true,
+      "userAgent": "ios-safari",
+      "kind": "interface-preview",
+      "note": "49mm.",
+      "specConfidence": "verified",
+      "minLayoutWidth": 320
+    },
+    {
+      "id": "apple-watch-11-46",
+      "name": "Apple Watch Series 11",
+      "manufacturer": "Apple",
+      "family": "Watch",
+      "year": 2025,
+      "viewport": {
+        "width": 208,
+        "height": 248
+      },
+      "frame": {
+        "style": "watch",
+        "cornerRadius": 44,
+        "bezel": 12
+      },
+      "colors": [
+        {
+          "name": "Jet Black",
+          "hex": "#202022"
+        },
+        {
+          "name": "Rose Gold",
+          "hex": "#e8c8bb"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        },
+        {
+          "name": "Space Gray",
+          "hex": "#5f6064"
+        }
+      ],
+      "bands": [
+        {
+          "name": "Sport Band",
+          "type": "sport",
+          "colors": [
+            {
+              "name": "Black",
+              "hex": "#1f1f21"
+            },
+            {
+              "name": "Navy Blue",
+              "hex": "#1f2b4a"
+            },
+            {
+              "name": "Magenta",
+              "hex": "#b0306a"
+            },
+            {
+              "name": "Olive",
+              "hex": "#6b6a45"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            },
+            {
+              "name": "Wildflower Blue",
+              "hex": "#7d8fc9"
+            },
+            {
+              "name": "Pale Succulent",
+              "hex": "#b9cdb3"
+            },
+            {
+              "name": "Sand",
+              "hex": "#d8c8ad"
+            }
+          ]
+        },
+        {
+          "name": "Sport Loop",
+          "type": "sport-loop",
+          "colors": [
+            {
+              "name": "Olive",
+              "hex": "#6b6a45"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            },
+            {
+              "name": "Limestone",
+              "hex": "#d9d3c4"
+            },
+            {
+              "name": "Magenta",
+              "hex": "#b0306a"
+            },
+            {
+              "name": "Chambray Blue",
+              "hex": "#7f94b5"
+            }
+          ]
+        },
+        {
+          "name": "Solo Loop",
+          "type": "solo",
+          "colors": [
+            {
+              "name": "Wildflower Blue",
+              "hex": "#7d8fc9"
+            },
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            },
+            {
+              "name": "Olive",
+              "hex": "#6b6a45"
+            },
+            {
+              "name": "Navy Blue",
+              "hex": "#1f2b4a"
+            }
+          ]
+        },
+        {
+          "name": "Braided Solo Loop",
+          "type": "braided",
+          "colors": [
+            {
+              "name": "Burgundy",
+              "hex": "#5d1e2b"
+            },
+            {
+              "name": "Navy Blue",
+              "hex": "#1f2b4a"
+            },
+            {
+              "name": "Sand",
+              "hex": "#d8c8ad"
+            }
+          ]
+        },
+        {
+          "name": "Milanese Loop",
+          "type": "milanese",
+          "colors": [
+            {
+              "name": "Natural",
+              "hex": "#c9c3b8"
+            },
+            {
+              "name": "Radiant Gold",
+              "hex": "#d8bf8e"
+            },
+            {
+              "name": "Dark Bronze",
+              "hex": "#5a4a3c"
+            },
+            {
+              "name": "Slate",
+              "hex": "#4a4b4f"
+            }
+          ]
+        },
+        {
+          "name": "Link Bracelet",
+          "type": "link",
+          "colors": [
+            {
+              "name": "Natural",
+              "hex": "#c9c3b8"
+            },
+            {
+              "name": "Radiant Gold",
+              "hex": "#d8bf8e"
+            },
+            {
+              "name": "Slate",
+              "hex": "#4a4b4f"
+            }
+          ]
+        }
+      ],
+      "devicePixelRatio": 2,
+      "orientations": [
+        "portrait"
+      ],
+      "defaultOrientation": "portrait",
+      "touch": true,
+      "userAgent": "ios-safari",
+      "kind": "interface-preview",
+      "note": "46mm.",
+      "specConfidence": "verified",
+      "minLayoutWidth": 320
+    },
+    {
+      "id": "galaxy-watch-8",
+      "name": "Galaxy Watch8",
+      "manufacturer": "Samsung",
+      "family": "Watch",
+      "year": 2025,
+      "viewport": {
+        "width": 216,
+        "height": 216
+      },
+      "devicePixelRatio": 2.2,
+      "orientations": [
+        "portrait"
+      ],
+      "defaultOrientation": "portrait",
+      "touch": true,
+      "userAgent": "android-chrome-mobile",
+      "frame": {
+        "style": "round",
+        "cornerRadius": 108,
+        "bezel": 18
+      },
+      "colors": [
+        {
+          "name": "Graphite",
+          "hex": "#3a3b3e"
+        },
+        {
+          "name": "Silver",
+          "hex": "#dcdddf"
+        }
+      ],
+      "bands": [
+        {
+          "name": "Sport Band",
+          "type": "sport",
+          "colors": [
+            {
+              "name": "Graphite",
+              "hex": "#3a3b3e"
+            },
+            {
+              "name": "Silver",
+              "hex": "#c9cacc"
+            },
+            {
+              "name": "Blue",
+              "hex": "#3e4f73"
+            }
+          ]
+        }
+      ],
+      "kind": "interface-preview",
+      "specConfidence": "estimated",
+      "note": "Round watch face. Wear OS has no full browser; this previews a UI designed for the screen.",
+      "minLayoutWidth": 320
+    },
+    {
+      "id": "apple-homeview",
+      "name": "Apple HomeView",
+      "manufacturer": "Apple",
+      "family": "Smart home",
+      "year": 2026,
+      "viewport": {
+        "width": 544,
+        "height": 544
+      },
+      "devicePixelRatio": 2,
+      "orientations": [
+        "portrait"
+      ],
+      "defaultOrientation": "portrait",
+      "touch": true,
+      "userAgent": "ios-safari",
+      "frame": {
+        "style": "homeview",
+        "cornerRadius": 36,
+        "bezel": 22
+      },
+      "colors": [
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        },
+        {
+          "name": "Space Gray",
+          "hex": "#6b6c70"
+        }
+      ],
+      "kind": "interface-preview",
+      "specConfidence": "estimated",
+      "note": "7-inch square 1088×1088 display on a speaker base, shown at 2x. HomeView has no general web browser; use it to preview home dashboards built for this screen."
+    },
+    {
+      "id": "echo-show-5",
+      "name": "Echo Show 5 (3rd gen)",
+      "manufacturer": "Amazon",
+      "family": "Smart home",
+      "year": 2023,
+      "viewport": {
+        "width": 960,
+        "height": 480
+      },
+      "touch": true,
+      "userAgent": "linux-chrome",
+      "frame": {
+        "style": "smart-display",
+        "cornerRadius": 8,
+        "bezel": 16
+      },
+      "colors": [
+        {
+          "name": "Charcoal",
+          "hex": "#3a3b3e"
+        },
+        {
+          "name": "Glacier White",
+          "hex": "#e8e8e6"
+        },
+        {
+          "name": "Cloud Blue",
+          "hex": "#9fb4c8"
+        }
+      ],
+      "kind": "browser",
+      "specConfidence": "estimated",
+      "note": "5.5-inch Alexa display with the Silk browser.",
+      "minLayoutWidth": 1024
+    },
+    {
+      "id": "echo-show-8",
+      "name": "Echo Show 8 (4th gen)",
+      "manufacturer": "Amazon",
+      "family": "Smart home",
+      "year": 2025,
+      "viewport": {
+        "width": 1340,
+        "height": 800
+      },
+      "touch": true,
+      "userAgent": "linux-chrome",
+      "frame": {
+        "style": "smart-display",
+        "cornerRadius": 10,
+        "bezel": 18
+      },
+      "colors": [
+        {
+          "name": "Graphite",
+          "hex": "#3a3b3e"
+        },
+        {
+          "name": "Glacier White",
+          "hex": "#e8e8e6"
+        }
+      ],
+      "kind": "browser",
+      "specConfidence": "estimated",
+      "note": "8.7-inch Alexa display with the Silk browser."
+    },
+    {
+      "id": "echo-show-11",
+      "name": "Echo Show 11",
+      "manufacturer": "Amazon",
+      "family": "Smart home",
+      "year": 2025,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "devicePixelRatio": 1.5,
+      "touch": true,
+      "userAgent": "linux-chrome",
+      "frame": {
+        "style": "smart-display",
+        "cornerRadius": 10,
+        "bezel": 18
+      },
+      "colors": [
+        {
+          "name": "Graphite",
+          "hex": "#3a3b3e"
+        },
+        {
+          "name": "Glacier White",
+          "hex": "#e8e8e6"
+        }
+      ],
+      "kind": "browser",
+      "specConfidence": "estimated",
+      "note": "10.95-inch 1920×1200 Alexa display with the Silk browser."
+    },
+    {
+      "id": "echo-show-15",
+      "name": "Echo Show 15 (2nd gen)",
+      "manufacturer": "Amazon",
+      "family": "Smart home",
+      "year": 2024,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "orientations": [
+        "landscape",
+        "portrait"
+      ],
+      "touch": true,
+      "userAgent": "linux-chrome",
+      "frame": {
+        "style": "tablet",
+        "cornerRadius": 6,
+        "bezel": 26
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ],
+      "kind": "browser",
+      "specConfidence": "estimated",
+      "note": "15.6-inch wall-mounted Alexa display with the Silk browser."
+    },
+    {
+      "id": "echo-show-21",
+      "name": "Echo Show 21",
+      "manufacturer": "Amazon",
+      "family": "Smart home",
+      "year": 2024,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "touch": true,
+      "userAgent": "linux-chrome",
+      "frame": {
+        "style": "tablet",
+        "cornerRadius": 6,
+        "bezel": 28
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ],
+      "kind": "browser",
+      "specConfidence": "estimated",
+      "note": "21-inch Alexa display with the Silk browser."
+    },
+    {
+      "id": "nest-hub-max",
+      "name": "Nest Hub Max",
+      "manufacturer": "Google",
+      "family": "Smart home",
+      "year": 2019,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "touch": true,
+      "userAgent": "linux-chrome",
+      "frame": {
+        "style": "smart-display",
+        "cornerRadius": 10,
+        "bezel": 20
+      },
+      "colors": [
+        {
+          "name": "Chalk",
+          "hex": "#e8e6e2"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#3a3b3e"
+        }
+      ],
+      "kind": "interface-preview",
+      "note": "No general web browser. Use it for dashboards built for this screen."
+    },
+    {
+      "id": "wall-panel",
+      "name": "Wall control panel",
+      "manufacturer": "Generic",
+      "family": "Smart home",
+      "viewport": {
+        "width": 480,
+        "height": 480
+      },
+      "touch": true,
+      "userAgent": "linux-chrome",
+      "frame": {
+        "style": "tablet",
+        "cornerRadius": 6,
+        "bezel": 30
+      },
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#efefed"
+        },
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ],
+      "kind": "interface-preview",
+      "note": "Square 4\" in-wall touch panel used for home automation dashboards."
+    }
+  ]
+}

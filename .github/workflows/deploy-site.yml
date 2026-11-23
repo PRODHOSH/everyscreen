@@ -1,0 +1,25 @@
+name: Deploy website
+
+# Publishes ./site to Cloudflare Pages.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (with "Cloudflare Pages: Edit")
+# and CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "wrangler.toml", ".github/workflows/deploy-site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=everyscreen --branch=main

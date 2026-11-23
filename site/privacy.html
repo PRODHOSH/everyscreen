@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy policy · EveryScreen</title>
+  <meta name="description" content="EveryScreen collects no data. What each permission is for, and what stays on your computer." />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/mark.png" alt="" width="28" height="28" />EveryScreen</a>
+    </div>
+  </header>
+  <main class="wrap prose">
+    <h1>Privacy policy</h1>
+    <p>Last updated 23 November 2026. Applies to the EveryScreen Chrome extension and this website.</p>
+
+    <h2>The short version</h2>
+    <p>EveryScreen does not collect, store, sell or send any personal data. There is no account, no analytics, no telemetry and no server. Pages you preview, screenshots and recordings stay on your computer.</p>
+
+    <h2>What the extension stores</h2>
+    <p>Your settings, the devices you used last, starred devices and any custom devices you create. They are saved with <code>chrome.storage.local</code> on your computer and never synced or uploaded. While EveryScreen is on in a tab it also remembers that, and the selected device's user agent, in session storage that Chrome clears when the browser closes. Uninstalling the extension deletes everything.</p>
+
+    <h2>What happens when you use it</h2>
+    <p>When you click the EveryScreen button, it opens over the current tab and loads that same page inside a device frame. Your browser makes that request directly to the website, exactly as if you had opened it yourself. EveryScreen does not read, copy or transmit the page's content.</p>
+    <p>Screenshots and recordings are created on your computer and saved to your Downloads folder. Nothing is uploaded. A recording waits in the extension's local storage while you choose a format and is deleted when you close the save window. The microphone is only used if you turn it on during a recording.</p>
+
+    <h2>Permissions and why they're needed</h2>
+    <table>
+      <tr><th>Permission</th><th>Why</th></tr>
+      <tr><td><code>activeTab</code></td><td>Lets EveryScreen run on the tab you clicked it on, and only that tab, only after you click.</td></tr>
+      <tr><td><code>scripting</code></td><td>Adds the EveryScreen view on top of that tab.</td></tr>
+      <tr><td><code>declarativeNetRequestWithHostAccess</code></td><td>Inside EveryScreen's own preview frames only, removes the headers that stop a page from being shown in a frame, and sends the chosen device's user agent so the site serves its phone or desktop layout. It never applies to normal browsing.</td></tr>
+      <tr><td><code>storage</code></td><td>Saves your settings and custom devices on this computer.</td></tr>
+      <tr><td><code>contextMenus</code></td><td>Adds "Preview this page on other devices" to the right-click menu.</td></tr>
+      <tr><td><code>tabCapture</code></td><td>Records the EveryScreen tab when you press record, without Chrome's share picker. Nothing is recorded otherwise.</td></tr>
+      <tr><td><code>offscreen</code></td><td>A hidden extension page that turns the capture into a video file on your computer.</td></tr>
+      <tr><td>Access to websites (<code>&lt;all_urls&gt;</code>)</td><td>Needed to show any site inside the device frames: the frame-only header rule has to work on whichever site the preview lands on, including redirects and links to other sites, and a small helper runs in preview frames to keep devices in sync. On every other page the helper does nothing. It also lets EveryScreen picture the visible tab for screenshots and the fold animation after you navigate; those pictures stay on your computer. Chrome describes this as "read and change all your data on all websites"; EveryScreen doesn't read, store or send page content.</td></tr>
+    </table>
+
+    <h2>This website</h2>
+    <p>This site is static and hosted on Cloudflare Pages. It sets no cookies and loads no analytics or third-party scripts. Cloudflare may keep standard server logs (such as IP address and time of request) for security and reliability, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+
+    <h2>Children</h2>
+    <p>EveryScreen doesn't collect data from anyone, including children.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted here with a new date and noted in the <a href="https://github.com/PRODHOSH/everyscreen/blob/main/CHANGELOG.md">changelog</a>.</p>
+
+    <h2>Contact</h2>
+    <p>Questions? <a href="https://github.com/PRODHOSH/everyscreen/issues">Open an issue on GitHub</a>.</p>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>EveryScreen · MIT licensed</span>
+      <span><a href="/">Home</a> &nbsp;·&nbsp; <a href="https://github.com/PRODHOSH/everyscreen">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

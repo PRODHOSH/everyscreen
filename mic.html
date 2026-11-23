@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Allow microphone · EveryScreen</title>
+    <style>
+      body { margin: 0; font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #f7f7f9; color: #1d1d1f; display: grid; place-items: center; height: 100vh; }
+      main { max-width: 340px; text-align: center; padding: 24px; }
+      h1 { font-size: 18px; margin: 0 0 8px; }
+      p { color: #6e6e73; margin: 0 0 18px; }
+      button { height: 40px; padding: 0 20px; border: 0; border-radius: 10px; background: #2f7cf6; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+      #status { margin-top: 14px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Record your voice?</h1>
+      <p>Allow EveryScreen to use your microphone for recordings. Audio stays on this computer.</p>
+      <button id="allow" type="button">Allow microphone</button>
+      <p id="status"></p>
+    </main>
+    <script type="module" src="/src/recorder/mic.ts"></script>
+  </body>
+</html>

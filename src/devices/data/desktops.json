@@ -1,0 +1,219 @@
+{
+  "family": "Desktop",
+  "manufacturer": "Various",
+  "category": "desktop",
+  "defaults": {
+    "devicePixelRatio": 1,
+    "orientations": [
+      "landscape"
+    ],
+    "defaultOrientation": "landscape",
+    "touch": false,
+    "userAgent": "windows-chrome",
+    "frame": {
+      "style": "monitor",
+      "cornerRadius": 4,
+      "bezel": 10
+    },
+    "specConfidence": "verified",
+    "kind": "browser"
+  },
+  "devices": [
+    {
+      "id": "imac-24",
+      "name": "iMac 24\"",
+      "manufacturer": "Apple",
+      "family": "Mac",
+      "year": 2024,
+      "viewport": {
+        "width": 2240,
+        "height": 1260
+      },
+      "devicePixelRatio": 2,
+      "userAgent": "macos-chrome",
+      "frame": {
+        "style": "imac",
+        "cornerRadius": 0,
+        "bezel": 26
+      },
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#9dbcdc"
+        },
+        {
+          "name": "Green",
+          "hex": "#acc9a7"
+        },
+        {
+          "name": "Pink",
+          "hex": "#efbcbc"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#f2d982"
+        },
+        {
+          "name": "Orange",
+          "hex": "#f0b083"
+        },
+        {
+          "name": "Purple",
+          "hex": "#bfb0dd"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        }
+      ]
+    },
+    {
+      "id": "studio-display",
+      "name": "Studio Display 27\"",
+      "manufacturer": "Apple",
+      "family": "Mac",
+      "year": 2026,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "devicePixelRatio": 2,
+      "userAgent": "macos-chrome",
+      "frame": {
+        "cornerRadius": 0,
+        "bezel": 28
+      },
+      "colors": [
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        }
+      ]
+    },
+    {
+      "id": "monitor-24-fhd",
+      "name": "24\" Full HD monitor",
+      "manufacturer": "Generic",
+      "family": "Monitors",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ]
+    },
+    {
+      "id": "monitor-27-qhd",
+      "name": "27\" QHD monitor",
+      "manufacturer": "Generic",
+      "family": "Monitors",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ]
+    },
+    {
+      "id": "monitor-27-4k",
+      "name": "27\" 4K monitor @150%",
+      "manufacturer": "Generic",
+      "family": "Monitors",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "devicePixelRatio": 1.5,
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ]
+    },
+    {
+      "id": "monitor-32-4k",
+      "name": "32\" 4K monitor",
+      "manufacturer": "Generic",
+      "family": "Monitors",
+      "viewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ]
+    },
+    {
+      "id": "ultrawide-34",
+      "name": "34\" ultra-wide",
+      "manufacturer": "Generic",
+      "family": "Monitors",
+      "viewport": {
+        "width": 3440,
+        "height": 1440
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ]
+    },
+    {
+      "id": "superwide-49",
+      "name": "49\" super ultra-wide",
+      "manufacturer": "Generic",
+      "family": "Monitors",
+      "viewport": {
+        "width": 5120,
+        "height": 1440
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ]
+    },
+    {
+      "id": "kiosk-portrait",
+      "name": "Self-service kiosk",
+      "manufacturer": "Generic",
+      "family": "Monitors",
+      "viewport": {
+        "width": 1080,
+        "height": 1920
+      },
+      "orientations": [
+        "portrait"
+      ],
+      "defaultOrientation": "portrait",
+      "touch": true,
+      "userAgent": "linux-chrome",
+      "frame": {
+        "style": "monitor",
+        "cornerRadius": 0,
+        "bezel": 30
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1f1f21"
+        }
+      ],
+      "note": "Portrait 1080×1920 touch kiosk running a full-screen browser."
+    }
+  ]
+}

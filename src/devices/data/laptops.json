@@ -1,0 +1,476 @@
+{
+  "family": "Laptop",
+  "manufacturer": "Various",
+  "category": "laptop",
+  "defaults": {
+    "devicePixelRatio": 2,
+    "orientations": [
+      "landscape"
+    ],
+    "defaultOrientation": "landscape",
+    "touch": false,
+    "userAgent": "macos-chrome",
+    "frame": {
+      "style": "laptop",
+      "cornerRadius": 10,
+      "bezel": 14
+    },
+    "specConfidence": "verified",
+    "kind": "browser"
+  },
+  "devices": [
+    {
+      "id": "macbook-neo-13",
+      "name": "MacBook Neo",
+      "manufacturer": "Apple",
+      "family": "MacBook",
+      "year": 2026,
+      "viewport": {
+        "width": 1408,
+        "height": 881
+      },
+      "frame": {
+        "cornerRadius": 8,
+        "bezel": 16
+      },
+      "colors": [
+        {
+          "name": "Citrus",
+          "hex": "#d6dc6f"
+        },
+        {
+          "name": "Blush",
+          "hex": "#eac9c4"
+        },
+        {
+          "name": "Indigo",
+          "hex": "#3d4a78"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        }
+      ],
+      "note": "13-inch 2408×1506 panel at its default scaled size."
+    },
+    {
+      "id": "macbook-air-13-m5",
+      "name": "MacBook Air 13\" (M5)",
+      "manufacturer": "Apple",
+      "family": "MacBook",
+      "year": 2026,
+      "viewport": {
+        "width": 1470,
+        "height": 956
+      },
+      "frame": {
+        "notch": true
+      },
+      "colors": [
+        {
+          "name": "Sky Blue",
+          "hex": "#c3d5e3"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#e6dfd1"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        },
+        {
+          "name": "Midnight",
+          "hex": "#2e3440"
+        }
+      ]
+    },
+    {
+      "id": "macbook-air-15-m5",
+      "name": "MacBook Air 15\" (M5)",
+      "manufacturer": "Apple",
+      "family": "MacBook",
+      "year": 2026,
+      "viewport": {
+        "width": 1440,
+        "height": 932
+      },
+      "frame": {
+        "notch": true
+      },
+      "colors": [
+        {
+          "name": "Sky Blue",
+          "hex": "#c3d5e3"
+        },
+        {
+          "name": "Starlight",
+          "hex": "#e6dfd1"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        },
+        {
+          "name": "Midnight",
+          "hex": "#2e3440"
+        }
+      ]
+    },
+    {
+      "id": "macbook-pro-14-m5",
+      "name": "MacBook Pro 14\" (M5)",
+      "manufacturer": "Apple",
+      "family": "MacBook",
+      "year": 2025,
+      "viewport": {
+        "width": 1512,
+        "height": 982
+      },
+      "frame": {
+        "notch": true,
+        "bezel": 12
+      },
+      "colors": [
+        {
+          "name": "Space Black",
+          "hex": "#2c2c2e"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        }
+      ]
+    },
+    {
+      "id": "macbook-pro-16",
+      "name": "MacBook Pro 16\"",
+      "manufacturer": "Apple",
+      "family": "MacBook",
+      "year": 2024,
+      "viewport": {
+        "width": 1728,
+        "height": 1117
+      },
+      "frame": {
+        "notch": true,
+        "bezel": 12
+      },
+      "colors": [
+        {
+          "name": "Space Black",
+          "hex": "#2c2c2e"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        }
+      ]
+    },
+    {
+      "id": "macbook-air-13-m1",
+      "name": "MacBook Air 13\" (M1)",
+      "manufacturer": "Apple",
+      "family": "MacBook",
+      "year": 2020,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "frame": {
+        "cornerRadius": 0,
+        "bezel": 22,
+        "label": "MacBook Air"
+      },
+      "colors": [
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        },
+        {
+          "name": "Space Gray",
+          "hex": "#7d7e82"
+        },
+        {
+          "name": "Gold",
+          "hex": "#e9d2bd"
+        }
+      ]
+    },
+    {
+      "id": "macbook-pro-13-intel",
+      "name": "MacBook Pro 13\" (Intel)",
+      "manufacturer": "Apple",
+      "family": "MacBook",
+      "year": 2020,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "frame": {
+        "cornerRadius": 0,
+        "bezel": 22,
+        "label": "MacBook Pro"
+      },
+      "colors": [
+        {
+          "name": "Space Gray",
+          "hex": "#7d7e82"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e3e4e6"
+        }
+      ]
+    },
+    {
+      "id": "dell-xps-13",
+      "name": "Dell XPS 13",
+      "manufacturer": "Dell",
+      "family": "Windows",
+      "year": 2025,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "devicePixelRatio": 1.5,
+      "userAgent": "windows-chrome",
+      "frame": {
+        "cornerRadius": 4,
+        "bezel": 12,
+        "brand": "dell"
+      },
+      "colors": [
+        {
+          "name": "Platinum",
+          "hex": "#d6d7d9"
+        },
+        {
+          "name": "Graphite",
+          "hex": "#3b3c3f"
+        }
+      ],
+      "note": "1920×1200 panel at 150% scale."
+    },
+    {
+      "id": "dell-latitude-14",
+      "name": "Dell Latitude 14",
+      "manufacturer": "Dell",
+      "family": "Windows",
+      "year": 2025,
+      "viewport": {
+        "width": 1536,
+        "height": 864
+      },
+      "devicePixelRatio": 1.25,
+      "userAgent": "windows-chrome",
+      "frame": {
+        "cornerRadius": 2,
+        "bezel": 18,
+        "brand": "dell"
+      },
+      "colors": [
+        {
+          "name": "Titan Gray",
+          "hex": "#56585c"
+        }
+      ],
+      "note": "1920×1080 panel at 125% scale."
+    },
+    {
+      "id": "hp-omnibook-5",
+      "name": "HP OmniBook 5 14\"",
+      "manufacturer": "HP",
+      "family": "Windows",
+      "year": 2025,
+      "viewport": {
+        "width": 1536,
+        "height": 960
+      },
+      "devicePixelRatio": 1.25,
+      "userAgent": "windows-chrome",
+      "frame": {
+        "cornerRadius": 4,
+        "bezel": 14,
+        "brand": "hp"
+      },
+      "colors": [
+        {
+          "name": "Glacier Silver",
+          "hex": "#d4d6d9"
+        },
+        {
+          "name": "Sky Blue",
+          "hex": "#a9bfd6"
+        }
+      ],
+      "note": "1920×1200 panel at 125% scale."
+    },
+    {
+      "id": "surface-laptop-13",
+      "name": "Surface Laptop 13.8\"",
+      "manufacturer": "Microsoft",
+      "family": "Windows",
+      "year": 2024,
+      "viewport": {
+        "width": 1536,
+        "height": 1024
+      },
+      "devicePixelRatio": 1.5,
+      "userAgent": "windows-chrome",
+      "frame": {
+        "cornerRadius": 8,
+        "bezel": 16,
+        "brand": "surface"
+      },
+      "colors": [
+        {
+          "name": "Platinum",
+          "hex": "#d9d9d7"
+        },
+        {
+          "name": "Sapphire",
+          "hex": "#2f4a6b"
+        },
+        {
+          "name": "Dune",
+          "hex": "#a99a86"
+        },
+        {
+          "name": "Black",
+          "hex": "#262628"
+        }
+      ],
+      "note": "2304×1536 panel at 150% scale."
+    },
+    {
+      "id": "thinkpad-x1-carbon",
+      "name": "ThinkPad X1 Carbon",
+      "manufacturer": "Lenovo",
+      "family": "Windows",
+      "year": 2025,
+      "viewport": {
+        "width": 1536,
+        "height": 960
+      },
+      "devicePixelRatio": 1.25,
+      "userAgent": "windows-chrome",
+      "frame": {
+        "cornerRadius": 2,
+        "bezel": 16,
+        "brand": "thinkpad"
+      },
+      "colors": [
+        {
+          "name": "Deep Black",
+          "hex": "#1f1f21"
+        }
+      ],
+      "note": "1920×1200 panel at 125% scale."
+    },
+    {
+      "id": "zenbook-14-oled",
+      "name": "ASUS Zenbook 14 OLED",
+      "manufacturer": "ASUS",
+      "family": "Windows",
+      "year": 2025,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "userAgent": "windows-chrome",
+      "frame": {
+        "cornerRadius": 4,
+        "bezel": 12,
+        "brand": "asus"
+      },
+      "colors": [
+        {
+          "name": "Ponder Blue",
+          "hex": "#2f3d5c"
+        },
+        {
+          "name": "Jasmine White",
+          "hex": "#e8e6e1"
+        }
+      ],
+      "note": "2880×1800 panel at 200% scale."
+    },
+    {
+      "id": "laptop-15-fhd",
+      "name": "15.6\" laptop",
+      "manufacturer": "Generic",
+      "family": "Windows",
+      "viewport": {
+        "width": 1536,
+        "height": 864
+      },
+      "devicePixelRatio": 1.25,
+      "userAgent": "windows-chrome",
+      "frame": {
+        "cornerRadius": 2,
+        "bezel": 14
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#2a2a2c"
+        },
+        {
+          "name": "Silver",
+          "hex": "#cfd1d4"
+        }
+      ],
+      "note": "1920×1080 at 125%, the most common laptop setup."
+    },
+    {
+      "id": "laptop-15-hd",
+      "name": "Budget laptop",
+      "manufacturer": "Generic",
+      "family": "Windows",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "devicePixelRatio": 1,
+      "userAgent": "windows-chrome",
+      "frame": {
+        "cornerRadius": 2,
+        "bezel": 20
+      },
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#2a2a2c"
+        }
+      ],
+      "note": "1366×768 at 100%. Still common in schools and offices."
+    },
+    {
+      "id": "chromebook-14",
+      "name": "Chromebook 14\"",
+      "manufacturer": "Generic",
+      "family": "Windows",
+      "viewport": {
+        "width": 1536,
+        "height": 864
+      },
+      "devicePixelRatio": 1.25,
+      "userAgent": "linux-chrome",
+      "frame": {
+        "cornerRadius": 4,
+        "bezel": 18
+      },
+      "colors": [
+        {
+          "name": "Silver",
+          "hex": "#cfd1d4"
+        },
+        {
+          "name": "Black",
+          "hex": "#2a2a2c"
+        }
+      ]
+    }
+  ]
+}

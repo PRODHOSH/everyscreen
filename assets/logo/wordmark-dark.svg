@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 40" width="230" height="40">
+  <g transform="translate(0 4)">  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f97ff"/>
+      <stop offset="1" stop-color="#1f5fe0"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#g)"/>
+  <rect x="4.5" y="8" width="17" height="12" rx="1.8" fill="none" stroke="#fff" stroke-width="2"/>
+  <path d="M3 22.5h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="18" y="11" width="10" height="16" rx="2.4" fill="#2a6ef0" stroke="#fff" stroke-width="2"/>
+  <rect x="21.3" y="13.3" width="3.4" height="1.4" rx="0.7" fill="#fff"/>
+</g>
+  <text x="44" y="28" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4" fill="#F9F9F7">EveryScreen</text>
+</svg>
