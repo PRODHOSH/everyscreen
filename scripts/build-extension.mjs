@@ -30,7 +30,7 @@ const manifest = {
   short_name: "EveryScreen",
   version: pkg.version,
   description: "Preview the page you're on as an iPhone, Android phone, iPad, MacBook, Windows laptop, TV or watch. Real viewports, realistic frames.",
-  homepage_url: "https://github.com/PRODHOSH/everyscreen",
+  homepage_url: "https://everyscreen.pages.dev",
   minimum_chrome_version: "120",
   icons: { 16: "icons/icon-16.png", 32: "icons/icon-32.png", 48: "icons/icon-48.png", 128: "icons/icon-128.png" },
   action: {

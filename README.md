@@ -9,6 +9,7 @@
 
 A free, open-source Chrome extension. Click it on any page (localhost too) and that page opens inside a real-size iPhone, Android phone, iPad, MacBook, Windows laptop, TV or watch.
 
+[![Website](https://img.shields.io/badge/website-everyscreen.pages.dev-2f7cf6)](https://everyscreen.pages.dev)
 [![CI](https://github.com/PRODHOSH/everyscreen/actions/workflows/ci.yml/badge.svg)](https://github.com/PRODHOSH/everyscreen/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f7cf6.svg)](LICENSE)
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-2f7cf6?logo=googlechrome&logoColor=white)
