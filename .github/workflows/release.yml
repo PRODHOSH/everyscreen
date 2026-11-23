@@ -25,7 +25,7 @@ jobs:
       # test:e2e leaves an e2e build in dist/, so build the store version last.
       - run: npm run build
       - run: npm run zip
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: release/*.zip
           generate_release_notes: true
