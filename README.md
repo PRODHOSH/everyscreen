@@ -197,3 +197,4 @@ Device requests, bug reports and pull requests are all welcome. Start with [CONT
 ## License
 
 [MIT](LICENSE). Device names are trademarks of their respective owners and are used only to describe screen sizes. EveryScreen isn't affiliated with Apple, Google, Samsung or any other maker.
+
