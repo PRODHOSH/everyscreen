@@ -6,9 +6,9 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "node init && vite",
-    "build": "node init && tsc -p tsconfig.json && vite build && vite build -c vite.ui.config.ts && node scripts/build-extension.mjs",
-    "build:e2e": "node init && vite build && vite build -c vite.ui.config.ts && EVERYSCREEN_E2E=1 node scripts/build-extension.mjs",
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build && vite build -c vite.ui.config.ts && node scripts/build-extension.mjs",
+    "build:e2e": "vite build && vite build -c vite.ui.config.ts && EVERYSCREEN_E2E=1 node scripts/build-extension.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",

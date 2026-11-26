@@ -7,4 +7,3 @@ playwright-report
 .DS_Store
 *.log
 .claude
-config.bat
