@@ -1,0 +1,109 @@
+{
+  "scale": 3,
+  "shapes": {
+    "ultra-211x257-b15-r38": {
+      "kind": "ultra",
+      "width": 268,
+      "height": 603,
+      "body": {
+        "left": 8,
+        "top": 158,
+        "width": 241,
+        "height": 287,
+        "radius": 53
+      },
+      "screen": {
+        "left": 23,
+        "top": 173,
+        "width": 211,
+        "height": 257,
+        "radius": 38
+      },
+      "cases": [
+        "#c9c3b8",
+        "#2a2a2b"
+      ],
+      "bands": [
+        "alpine",
+        "trail",
+        "ocean",
+        "milanese",
+        "sport"
+      ],
+      "metal": [
+        "milanese"
+      ]
+    },
+    "series-208x248-b12-r44": {
+      "kind": "series",
+      "width": 259,
+      "height": 572,
+      "body": {
+        "left": 8,
+        "top": 150,
+        "width": 232,
+        "height": 272,
+        "radius": 56
+      },
+      "screen": {
+        "left": 20,
+        "top": 162,
+        "width": 208,
+        "height": 248,
+        "radius": 44
+      },
+      "cases": [
+        "#202022",
+        "#e8c8bb",
+        "#e3e4e6",
+        "#5f6064"
+      ],
+      "bands": [
+        "sport",
+        "sport-loop",
+        "solo",
+        "braided",
+        "milanese",
+        "link"
+      ],
+      "metal": [
+        "milanese",
+        "link"
+      ]
+    },
+    "round-216x216-b18-r108": {
+      "kind": "round",
+      "width": 281,
+      "height": 530,
+      "body": {
+        "left": 9,
+        "top": 139,
+        "width": 252,
+        "height": 252,
+        "radius": 126
+      },
+      "screen": {
+        "left": 27,
+        "top": 157,
+        "width": 216,
+        "height": 216,
+        "radius": 108
+      },
+      "cases": [
+        "#3a3b3e",
+        "#dcdddf"
+      ],
+      "bands": [
+        "sport"
+      ],
+      "metal": []
+    }
+  },
+  "devices": {
+    "apple-watch-ultra-4": "ultra-211x257-b15-r38",
+    "apple-watch-ultra-3": "ultra-211x257-b15-r38",
+    "apple-watch-12-46": "series-208x248-b12-r44",
+    "apple-watch-11-46": "series-208x248-b12-r44",
+    "galaxy-watch-8": "round-216x216-b18-r108"
+  }
+}

@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import watchRenders from "@/devices/watch-renders.json";
 import type { BandType, DeviceProfile, Size } from "@/devices/schema";
 import { frameGeometry, type FrameGeometry } from "@/lib/frame-geometry";
 import type { SystemBars } from "@/lib/system-bars";
@@ -54,6 +55,7 @@ export const DeviceFrame = forwardRef<HTMLDivElement, Props>(function DeviceFram
         {framed && <Cutouts device={device} viewport={viewport} landscape={landscape} />}
         {bars.homeIndicator && <HomeIndicator kind={bars.kind} tone={barTone} />}
       </div>
+      {framed && (style === "watch" || style === "round") && (renderedWatch(device.id) ? <RenderedGlare id={device.id} /> : <WatchGlass g={g} ultra={/ultra/i.test(device.name)} round={style === "round"} />)}
     </div>
   );
 });
@@ -77,7 +79,11 @@ function Body({ style, g, f, device, landscape, strap }: { style: DeviceProfile[
       return <SmartDisplay g={g} />;
     case "watch":
     case "round":
-      return <Watch g={g} f={f} round={style === "round"} band={strap ?? { type: "sport", hex: device.frame.accent ?? "#2c2c30" }} />;
+      return renderedWatch(device.id) ? (
+        <RenderedWatch id={device.id} g={g} caseHex={f.mid} band={strap ?? { type: "sport", hex: device.frame.accent ?? "#2c2c30" }} />
+      ) : (
+        <Watch g={g} f={f} round={style === "round"} ultra={/ultra/i.test(device.name)} band={strap ?? { type: "sport", hex: device.frame.accent ?? "#2c2c30" }} />
+      );
     case "homeview":
       return <HomeView g={g} f={f} />;
     case "speaker":
@@ -310,47 +316,221 @@ function bandSurface(type: BandType, hex: string): CSSProperties {
   }
 }
 
-function Watch({ g, f, round, band }: { g: FrameGeometry; f: Finish; round: boolean; band: { type: BandType; hex: string } }) {
+/**
+ * Apple Watch / Galaxy Watch, drawn to look solid rather than flat:
+ * - the case is lit from the top left (a bright rim, darker on the right and below),
+ *   with a thin dark gap where the glass meets the metal;
+ * - Series: a soft, rounded aluminium case and domed glass that runs to the edge;
+ *   Ultra: brushed titanium with a raised polished rim around flat sapphire,
+ *   a crown guard on the right and the orange Action button on the left;
+ * - the Digital Crown is a ridged cylinder with an end cap;
+ * - straps leave the lugs and curve away from you, so they narrow and darken
+ *   towards their ends.
+ * The glare on the glass is drawn over the live screen by <WatchGlass>.
+ */
+function Watch({ g, f, round, ultra, band }: { g: FrameGeometry; f: Finish; round: boolean; ultra: boolean; band: { type: BandType; hex: string } }) {
   const b = g.body;
   const metalBand = band.type === "milanese" || band.type === "link";
-  const strap = (r: FrameGeometry["base"], topSide: boolean) =>
-    r && (
-      <div
-        className="absolute overflow-hidden"
-        style={{
-          left: r.left,
-          top: r.top,
-          width: r.width,
-          height: r.height,
-          borderRadius: topSide ? `${r.width * 0.16}px ${r.width * 0.16}px 3px 3px` : `3px 3px ${r.width * 0.16}px ${r.width * 0.16}px`,
-          boxShadow: metalBand ? "inset 0 0 0 1px rgb(0 0 0 / 0.25)" : "none",
-          ...bandSurface(band.type, band.hex),
-        }}
-      >
-        {/* sport band pin holes on the lower strap, tuck loop on loops */}
-        {band.type === "sport" && !topSide && (
-          <div className="absolute inset-x-0 flex flex-col items-center gap-[7px]" style={{ top: r.height * 0.35 }}>
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i} className="size-[5px] rounded-full" style={{ background: "rgb(0 0 0 / 0.35)" }} />
-            ))}
-          </div>
-        )}
-        {(band.type === "alpine" || band.type === "trail") && topSide && (
-          <div className="absolute inset-x-[18%] rounded-sm" style={{ top: r.height * 0.45, height: 8, background: band.type === "alpine" ? f.mid : "rgb(0 0 0 / 0.25)" }} />
-        )}
+  const titanium = ultra;
+  // Brushed titanium shows fine horizontal grain; aluminium is smooth with a soft bloom.
+  const caseFill = titanium
+    ? `repeating-linear-gradient(0deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px), linear-gradient(155deg, ${f.light} 0%, ${f.mid} 32%, ${f.dark} 72%, ${f.mid} 100%)`
+    : `radial-gradient(120% 90% at 25% 12%, ${f.light} 0%, ${f.mid} 38%, ${f.dark} 78%, ${f.dark} 100%)`;
+  const caseShade = [
+    "inset 0 1.5px 0.5px rgb(255 255 255 / 0.55)", // lit top edge
+    "inset 2px 0 3px rgb(255 255 255 / 0.22)",
+    "inset 0 -3px 5px rgb(0 0 0 / 0.38)", // shadowed underside
+    "inset -4px 0 8px rgb(0 0 0 / 0.3)",
+    "0 40px 50px -26px rgb(0 0 0 / 0.75)",
+    "0 12px 18px -10px rgb(0 0 0 / 0.5)",
+  ].join(", ");
+
+  const strap = (r: FrameGeometry["base"], topSide: boolean) => {
+    if (!r) return null;
+    const tip = r.width * 0.2;
+    return (
+      <div className="absolute" style={{ left: r.left, top: r.top, width: r.width, height: r.height, perspective: r.height * 3, perspectiveOrigin: topSide ? "50% 100%" : "50% 0%" }}>
+        <div
+          className="absolute inset-0 overflow-hidden"
+          style={{
+            transformOrigin: topSide ? "50% 100%" : "50% 0%",
+            transform: `rotateX(${topSide ? 16 : -16}deg)`,
+            borderRadius: topSide ? `${tip}px ${tip}px 2px 2px` : `2px 2px ${tip}px ${tip}px`,
+            boxShadow: metalBand ? "inset 0 0 0 1px rgb(0 0 0 / 0.25)" : "inset 0 0 0 0.5px rgb(0 0 0 / 0.2)",
+            ...bandSurface(band.type, band.hex),
+          }}
+        >
+          {/* rounded across its width, and falling away into shadow towards the end */}
+          <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.06) 14%, rgb(255 255 255 / 0.1) 46%, rgb(0 0 0 / 0.04) 70%, rgb(0 0 0 / 0.42))" }} />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(${topSide ? "0deg" : "180deg"}, rgb(0 0 0 / 0.18), transparent 22%, transparent 55%, rgb(0 0 0 / 0.45))` }} />
+          {/* sport band: pin holes below, and the pin on the strap above */}
+          {band.type === "sport" && !topSide && (
+            <div className="absolute inset-x-0 flex flex-col items-center" style={{ top: r.height * 0.34, gap: r.height * 0.07 }}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <span key={i} className="rounded-full" style={{ width: r.width * 0.045, height: r.width * 0.045, background: "rgb(0 0 0 / 0.45)", boxShadow: "0 1px 0 rgb(255 255 255 / 0.15)" }} />
+              ))}
+            </div>
+          )}
+          {band.type === "sport" && topSide && (
+            <span className="absolute left-1/2 -translate-x-1/2 rounded-full" style={{ top: r.height * 0.3, width: r.width * 0.06, height: r.width * 0.06, background: `linear-gradient(135deg, ${f.light}, ${f.dark})` }} />
+          )}
+          {/* loops: the tuck strap / hook */}
+          {(band.type === "alpine" || band.type === "trail" || band.type === "sport-loop" || band.type === "braided") && topSide && (
+            <div
+              className="absolute inset-x-[12%] rounded-[3px]"
+              style={{
+                top: r.height * 0.42,
+                height: Math.max(6, r.height * 0.07),
+                background: band.type === "alpine" ? `linear-gradient(180deg, ${f.light}, ${f.dark})` : "rgb(0 0 0 / 0.28)",
+                boxShadow: "0 1px 2px rgb(0 0 0 / 0.35)",
+              }}
+            />
+          )}
+        </div>
+        {/* where the strap slides into the case */}
+        <div className="absolute inset-x-[3%]" style={{ [topSide ? "bottom" : "top"]: 0, height: 7, background: "linear-gradient(90deg, rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.22) 50%, rgb(0 0 0 / 0.4))", borderRadius: 2 } as CSSProperties} />
       </div>
     );
-  const crownH = round ? b.height * 0.1 : b.height * 0.2;
+  };
+
+  const crownTop = b.top + b.height * (round ? 0.22 : ultra ? 0.2 : 0.18);
+  const crownH = round ? b.height * 0.12 : b.height * (ultra ? 0.24 : 0.2);
+  const crownW = (g.width - b.left - b.width) * 0.95;
+  const buttonTop = b.top + b.height * (round ? 0.62 : ultra ? 0.56 : 0.5);
+  const buttonH = b.height * (round ? 0.12 : ultra ? 0.2 : 0.26);
   return (
     <>
+      {/* soft contact shadow under the whole watch */}
+      <div className="absolute rounded-[50%]" style={{ left: b.left + b.width * 0.08, top: b.top + b.height * 0.55, width: b.width * 0.84, height: b.height * 0.6, background: "rgb(0 0 0 / 0.45)", filter: `blur(${b.width * 0.08}px)` }} />
       {strap(g.top, true)}
       {strap(g.base, false)}
-      <div className="absolute rounded-[4px]" style={{ left: b.left + b.width - 4, top: b.top + b.height * (round ? 0.28 : 0.24), width: b.width * 0.07 + 4, height: crownH, background: `repeating-linear-gradient(180deg, ${f.mid} 0 2px, ${f.dark} 2px 3px)` }} />
-      <div className="absolute rounded-[3px]" style={{ left: b.left + b.width - 3, top: b.top + b.height * (round ? 0.62 : 0.56), width: b.width * 0.05 + 3, height: b.height * (round ? 0.1 : 0.22), background: `linear-gradient(90deg, ${f.mid}, ${f.light})` }} />
-      <div className="absolute" style={{ left: b.left, top: b.top, width: b.width, height: b.height, borderRadius: b.radius, background: metal(f), boxShadow: "0 30px 40px -24px rgb(0 0 0 / 0.65)" }}>
-        <div className="absolute" style={{ inset: 4, borderRadius: Math.max(0, b.radius - 4), background: GLASS }} />
+
+      {/* Digital Crown: a ridged cylinder, lit from above, with an end cap */}
+      <div className="absolute" style={{ left: b.left + b.width - 6, top: crownTop, width: crownW + 6, height: crownH, borderRadius: `3px ${crownH * 0.18}px ${crownH * 0.18}px 3px`, background: `repeating-linear-gradient(180deg, rgb(255 255 255 / 0.28) 0 1px, rgb(0 0 0 / 0.22) 1px 2.5px), linear-gradient(180deg, ${f.dark} 0%, ${f.light} 22%, ${f.mid} 55%, ${f.dark} 100%)`, boxShadow: "1px 1px 2px rgb(0 0 0 / 0.45)" }}>
+        <div className="absolute inset-y-[6%] right-0 rounded-r-[40%]" style={{ width: Math.max(2, crownW * 0.18), background: `linear-gradient(180deg, ${f.light}, ${f.mid} 50%, ${f.dark})`, boxShadow: "inset 1px 0 1px rgb(255 255 255 / 0.35)" }} />
+        {ultra && <div className="absolute inset-y-[18%] right-[22%] w-[2px] rounded-full" style={{ background: "#ff6a1a" }} />}
+      </div>
+      {/* side button */}
+      <div className="absolute" style={{ left: b.left + b.width - 5, top: buttonTop, width: crownW * 0.55 + 5, height: buttonH, borderRadius: `2px ${crownW * 0.4}px ${crownW * 0.4}px 2px`, background: `linear-gradient(180deg, ${f.light}, ${f.mid} 40%, ${f.dark})`, boxShadow: "1px 1px 2px rgb(0 0 0 / 0.4)" }} />
+      {/* Ultra: crown guard around the crown and button, and the orange Action button on the left */}
+      {ultra && (
+        <>
+          <div className="absolute" style={{ left: b.left + b.width - 8, top: crownTop - b.height * 0.04, width: crownW * 0.5 + 8, height: buttonTop + buttonH - crownTop + b.height * 0.08, borderRadius: `4px ${crownW * 0.5}px ${crownW * 0.5}px 4px`, background: caseFill, boxShadow: "inset -2px 0 3px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.4)" }} />
+          <div className="absolute" style={{ left: b.left - g.body.left * 0.9, top: b.top + b.height * 0.24, width: g.body.left * 0.9 + 6, height: b.height * 0.2, borderRadius: `${b.left}px 2px 2px ${b.left}px`, background: "linear-gradient(180deg, #ff8a3d, #f25c05 55%, #b73f00)", boxShadow: "-1px 1px 2px rgb(0 0 0 / 0.4)" }} />
+        </>
+      )}
+
+      {/* the case */}
+      <div className="absolute" style={{ left: b.left, top: b.top, width: b.width, height: b.height, borderRadius: b.radius, background: caseFill, boxShadow: caseShade }}>
+        {ultra ? (
+          <>
+            {/* raised, polished titanium rim protecting the flat sapphire */}
+            <div className="absolute" style={{ inset: 3, borderRadius: Math.max(0, b.radius - 3), background: `linear-gradient(160deg, ${f.light}, ${f.mid} 45%, ${f.dark} 80%, ${f.mid})`, boxShadow: "inset 0 0 0 0.5px rgb(255 255 255 / 0.5), 0 0 0 0.5px rgb(0 0 0 / 0.35)" }} />
+            <div className="absolute" style={{ inset: 6, borderRadius: Math.max(0, b.radius - 6), background: GLASS, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / 0.9), inset 0 0 8px rgb(0 0 0 / 0.9)" }} />
+          </>
+        ) : (
+          /* domed glass running almost to the edge, with a dark seam against the case */
+          <div className="absolute" style={{ inset: 2.5, borderRadius: Math.max(0, b.radius - 2.5), background: GLASS, boxShadow: "0 0 0 0.75px rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 0 10px 2px rgb(0 0 0 / 0.95)" }} />
+        )}
       </div>
     </>
+  );
+}
+
+/* ── Rendered watches ──
+ * The Apple Watch and Galaxy Watch frames are rendered with Three.js at build time
+ * (scripts/render-watches.mjs): each case in each colour, the glass reflections,
+ * and each strap type in neutral light. Straps are coloured here: the strap colour,
+ * multiplied by the rendered light and shade, plus the rendered sheen on top.
+ */
+type WatchShape = { kind: string; width: number; height: number; cases: string[]; bands: string[]; metal: string[] };
+const RENDERS = watchRenders as { shapes: Record<string, WatchShape>; devices: Record<string, string> };
+
+function watchAsset(key: string, file: string): string | null {
+  try {
+    return typeof chrome !== "undefined" && chrome.runtime?.getURL ? chrome.runtime.getURL(`watch/${key}/${file}`) : null;
+  } catch {
+    return null;
+  }
+}
+function renderedWatch(id: string) {
+  const key = RENDERS.devices[id];
+  return key && watchAsset(key, "glare.webp") ? key : null;
+}
+const toRgb3 = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+/** The rendered case colour closest to the one picked. */
+function nearestCase(shape: WatchShape, hex: string) {
+  const [r, g, b] = toRgb3(hex.toLowerCase());
+  let best = shape.cases[0];
+  let dist = Infinity;
+  for (const c of shape.cases) {
+    const [r2, g2, b2] = toRgb3(c);
+    const d = (r - r2) ** 2 + (g - g2) ** 2 + (b - b2) ** 2;
+    if (d < dist) [best, dist] = [c, d];
+  }
+  return best;
+}
+
+function RenderedWatch({ id, g, caseHex, band }: { id: string; g: FrameGeometry; caseHex: string; band: { type: BandType; hex: string } }) {
+  const key = RENDERS.devices[id];
+  const shape = RENDERS.shapes[key];
+  const b = g.body;
+  const type = shape.bands.includes(band.type) ? band.type : shape.bands[0];
+  const metal = shape.metal.includes(type);
+  const box: CSSProperties = { position: "absolute", left: 0, top: 0, width: shape.width, height: shape.height };
+  const strap = (side: "top" | "bottom") => {
+    const shade = watchAsset(key, `band-${type}-${side}-${metal ? "metal" : "diffuse"}.webp`)!;
+    const sheen = metal ? null : watchAsset(key, `band-${type}-${side}-specular.webp`);
+    return (
+      <div
+        style={{
+          ...box,
+          backgroundColor: band.hex,
+          backgroundImage: sheen ? `url("${sheen}"), url("${shade}")` : `url("${shade}")`,
+          backgroundSize: "100% 100%",
+          backgroundBlendMode: sheen ? "screen, multiply" : "multiply",
+          maskImage: `url("${shade}")`,
+          maskSize: "100% 100%",
+          WebkitMaskImage: `url("${shade}")`,
+          WebkitMaskSize: "100% 100%",
+        }}
+      />
+    );
+  };
+  return (
+    <>
+      <div className="absolute rounded-[50%]" style={{ left: b.left + b.width * 0.08, top: b.top + b.height * 0.55, width: b.width * 0.84, height: b.height * 0.6, background: "rgb(0 0 0 / 0.45)", filter: `blur(${b.width * 0.08}px)` }} />
+      {strap("top")}
+      {strap("bottom")}
+      <img src={watchAsset(key, `case-${nearestCase(shape, caseHex).slice(1)}.webp`)!} alt="" draggable={false} style={box} />
+    </>
+  );
+}
+
+/** The rendered reflections on the glass, over the live screen (never blocks clicks). */
+function RenderedGlare({ id }: { id: string }) {
+  const key = RENDERS.devices[id];
+  const shape = RENDERS.shapes[key];
+  return <img src={watchAsset(key, "glare.webp")!} alt="" draggable={false} className="pointer-events-none absolute" style={{ left: 0, top: 0, width: shape.width, height: shape.height, mixBlendMode: "screen", opacity: 0.32, zIndex: 2 }} />;
+}
+
+/** Reflections on the watch glass, drawn over the live screen (they never block clicks). */
+function WatchGlass({ g, ultra, round }: { g: FrameGeometry; ultra: boolean; round: boolean }) {
+  const b = g.body;
+  const inset = ultra ? 6 : 2.5;
+  return (
+    <div className="pointer-events-none absolute overflow-hidden" style={{ left: b.left + inset, top: b.top + inset, width: b.width - inset * 2, height: b.height - inset * 2, borderRadius: Math.max(0, b.radius - inset), zIndex: 2 }}>
+      {ultra ? (
+        // flat sapphire: one clean diagonal reflection
+        <div className="absolute inset-0" style={{ background: "linear-gradient(125deg, rgb(255 255 255 / 0.13) 0%, rgb(255 255 255 / 0.05) 28%, transparent 29%, transparent 100%)" }} />
+      ) : (
+        <>
+          {/* domed glass: light bends along the curved edge, brightest top left */}
+          <div className="absolute inset-0" style={{ borderRadius: "inherit", boxShadow: `inset 0 0 0 ${round ? 2 : 1.5}px rgb(255 255 255 / 0.1), inset 3px 4px 6px -2px rgb(255 255 255 / 0.2)` }} />
+          <div className="absolute" style={{ left: "-10%", top: "-35%", width: "85%", height: "75%", borderRadius: "50%", background: "radial-gradient(closest-side, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.04) 60%, transparent)" }} />
+        </>
+      )}
+    </div>
   );
 }
 

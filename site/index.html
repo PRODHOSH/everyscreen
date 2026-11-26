@@ -3,129 +3,391 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EveryScreen: see your site on every screen</title>
-  <meta name="description" content="A free, open-source Chrome extension. Click it on any page, including localhost, and see that page on an iPhone, Android phone, iPad, MacBook, Windows laptop, TV or watch." />
-  <link rel="icon" type="image/png" href="/img/favicon.png" />
-  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css" />
-  <meta property="og:title" content="EveryScreen" />
-  <meta property="og:description" content="See your site on every screen. Free Chrome extension." />
+  <title>EveryScreen · See your site on every screen</title>
+  <meta name="description" content="A free, open-source Chrome extension. Click it on any page, localhost included, and see that page on a real-size iPhone, Galaxy, Pixel, iPad, MacBook, Windows laptop, TV or watch." />
   <link rel="canonical" href="https://everyscreen.pages.dev/" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/js/boot.js"></script>
+  <script src="/js/motion.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EveryScreen · See your site on every screen" />
+  <meta property="og:description" content="Free Chrome extension. Your page on 100 real-size devices, in one click." />
   <meta property="og:url" content="https://everyscreen.pages.dev/" />
-  <meta property="og:image" content="https://everyscreen.pages.dev/img/hero.webp" />
-  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)" />
+  <meta property="og:image" content="https://everyscreen.pages.dev/img/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap">
-      <a class="brand" href="/"><img src="/img/mark.png" alt="" width="28" height="28" />EveryScreen</a>
-      <nav class="nav-links">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="EveryScreen home"><img src="/img/mark.png" alt="" width="28" height="28" /><span>EveryScreen</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features">Features</a>
         <a href="#how">How it works</a>
         <a href="#devices">Devices</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/PRODHOSH/everyscreen">GitHub</a>
       </nav>
+      <div class="nav-cta">
+        <a class="icon-btn" href="https://github.com/PRODHOSH/everyscreen" aria-label="EveryScreen on GitHub">
+          <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a class="btn btn-dark btn-sm" href="#install">Add to Chrome</a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <div class="hero wrap">
-      <span class="eyebrow">Free Chrome extension · Open source</span>
-      <h1>See your site on<br />every screen.</h1>
-      <p class="lede">You built it on a laptop. Your visitors are on phones, tablets, big monitors and TVs. Click EveryScreen on any page, localhost included, and check it on all of them in seconds.</p>
-      <div class="cta">
-        <!-- Replace with the Chrome Web Store listing URL once it's live. -->
-        <a class="btn btn-primary" href="https://github.com/PRODHOSH/everyscreen/releases/latest">Add to Chrome</a>
-        <a class="btn btn-ghost" href="https://github.com/PRODHOSH/everyscreen">View source</a>
-      </div>
-      <p class="note">No account. No tracking. Works offline.</p>
-      <img class="shot" src="/img/hero.webp" width="1440" height="900" alt="A Wikipedia article shown inside a MacBook Pro frame by EveryScreen, with the toolbar on the right" />
-    </div>
+  <main id="main">
+    <!-- ───────────── hero ───────────── -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <a class="pill" href="#install" data-intro>
+          <span class="pill-dot" aria-hidden="true"></span>
+          Version 1.0 · free and open source
+          <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
 
-    <section id="how">
+        <h1 class="display" data-intro>
+          <span class="line">See your site on</span>
+          <span class="line"><em>every screen.</em></span>
+        </h1>
+
+        <p class="lede" data-intro>Click EveryScreen on any page, localhost included, and it opens on a real-size iPhone, Galaxy, Pixel, iPad, MacBook, Windows laptop, TV or watch. Same tab, same login, no setup.</p>
+
+        <div class="cta" data-intro>
+          <a class="btn btn-primary btn-lg" href="#install">
+            <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"/></svg>
+            Add to Chrome, it's free
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/PRODHOSH/everyscreen">
+            View the code
+            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+        <ul class="facts" data-intro>
+          <li><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No account</li>
+          <li><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No tracking</li>
+          <li><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Works offline</li>
+        </ul>
+
+        <img class="sticker s-globe" src="/img/stickers/globe.svg" alt="" width="96" height="96" draggable="false" data-sticker />
+        <img class="sticker s-peace" src="/img/stickers/peace.svg" alt="" width="92" height="96" draggable="false" data-sticker />
+        <img class="sticker s-sparkles" src="/img/stickers/sparkles.svg" alt="" width="76" height="76" draggable="false" data-sticker />
+      </div>
+
+      <div class="stage wrap-wide" data-stage aria-label="EveryScreen showing this website on a MacBook, an iPad, an iPhone and an Apple Watch" role="img">
+        <img class="dev dev-ipad" src="/img/devices/ipad.webp" alt="" width="620" height="860" data-dev />
+        <img class="dev dev-mac" src="/img/devices/macbook.webp" alt="" width="1600" height="1000" data-dev />
+        <img class="dev dev-phone" src="/img/devices/iphone.webp" alt="" width="460" height="940" data-dev />
+        <img class="dev dev-watch" src="/img/devices/watch.webp" alt="" width="300" height="440" data-dev />
+      </div>
+    </section>
+
+    <!-- ───────────── brands ───────────── -->
+    <section class="brands" aria-labelledby="brands-title">
+      <p id="brands-title" class="kicker center">Devices from <span data-count="brands">16</span> makers, in the colours they ship in</p>
+      <div class="marquee">
+        <ul class="marquee-track">
+          <!-- logos:start -->
+<li><svg viewBox="0 0 24 24" role="img" aria-label="Apple"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>Apple</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="Samsung"><path d="M19.8166 10.2808l.0459 2.6934h-.023l-.7793-2.6934h-1.2837v3.3925h.8481l-.0458-2.785h.023l.8366 2.785h1.2264v-3.3925zm-16.149 0l-.6418 3.427h.9284l.4699-3.1175h.0229l.4585 3.1174h.9169l-.6304-3.4269zm5.1805 0l-.424 2.6132h-.023l-.424-2.6132H6.5788l-.0688 3.427h.8596l.023-3.0832h.0114l.573 3.0831h.8711l.5731-3.083h.023l.0228 3.083h.8596l-.0802-3.4269zm-7.2664 2.4527c.0343.0802.0229.1949.0114.2522-.0229.1146-.1031.2292-.3324.2292-.2177 0-.3438-.126-.3438-.3095v-.3323H0v.2636c0 .7679.6074.9971 1.2493.9971.6189 0 1.1346-.2178 1.2149-.7794.0458-.298.0114-.4928 0-.5616-.1605-.722-1.467-.9283-1.5588-1.3295-.0114-.0688-.0114-.1375 0-.1834.023-.1146.1032-.2292.3095-.2292.2063 0 .321.126.321.3095v.2063h.8595v-.2407c0-.745-.6762-.8596-1.1576-.8596-.6074 0-1.1117.2063-1.2034.7564-.023.149-.0344.2866.0114.4585.1376.7106 1.364.9169 1.5358 1.3524m11.152 0c.0343.0803.0228.1834.0114.2522-.023.1146-.1032.2292-.3324.2292-.2178 0-.3438-.126-.3438-.3095v-.3323h-.917v.2636c0 .7564.596.9857 1.2379.9857.6189 0 1.1232-.2063 1.2034-.7794.0459-.298.0115-.4814 0-.5616-.1375-.7106-1.4327-.9284-1.5243-1.318-.0115-.0688-.0115-.1376 0-.1835.0229-.1146.1031-.2292.3094-.2292.1948 0 .321.126.321.3095v.2063h.848v-.2407c0-.745-.6647-.8596-1.146-.8596-.6075 0-1.1004.1948-1.192.7564-.023.149-.023.2866.0114.4585.1376.7106 1.341.9054 1.513 1.3524m2.8882.4585c.2407 0 .3094-.1605.3323-.2522.0115-.0343.0115-.0917.0115-.126v-2.533h.871v2.4642c0 .0688 0 .1948-.0114.2292-.0573.6419-.5616.8482-1.192.8482-.6303 0-1.1346-.2063-1.192-.8482 0-.0344-.0114-.1604-.0114-.2292v-2.4642h.871v2.533c0 .0458 0 .0916.0115.126 0 .0917.0688.2522.3095.2522m7.1518-.0344c.2522 0 .3324-.1605.3553-.2522.0115-.0343.0115-.0917.0115-.126v-.4929h-.3553v-.5043H24v.917c0 .0687 0 .1145-.0115.2292-.0573.6303-.596.8481-1.2034.8481-.6075 0-1.1461-.2178-1.2034-.8481-.0115-.1147-.0115-.1605-.0115-.2293v-1.444c0-.0574.0115-.172.0115-.2293.0802-.6419.596-.8482 1.2034-.8482s1.1347.2063 1.2034.8482c.0115.1031.0115.2292.0115.2292v.1146h-.8596v-.1948s0-.0803-.0115-.1261c-.0114-.0802-.0802-.2521-.3438-.2521-.2521 0-.321.1604-.3438.2521-.0115.0458-.0115.1032-.0115.1605v1.5702c0 .0458 0 .0916.0115.126 0 .0917.0917.2522.3323.2522"/></svg><span>Samsung</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="Google"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg><span>Google</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="OnePlus"><path d="M0 3.74V24h20.26V12.428h-2.256v9.317H2.254V5.995h9.318V3.742zM18.004 0v3.74h-3.758v2.256h3.758v3.758h2.255V5.996H24V3.74h-3.758V0zm-6.45 18.756V8.862H9.562c0 .682-.228 1.189-.577 1.504-.367.297-.91.437-1.556.437h-.245v1.625h2.133v6.31h2.237z"/></svg><span>OnePlus</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="Xiaomi"><path d="M12 0C8.016 0 4.756.255 2.493 2.516.23 4.776 0 8.033 0 12.012c0 3.98.23 7.235 2.494 9.497C4.757 23.77 8.017 24 12 24c3.983 0 7.243-.23 9.506-2.491C23.77 19.247 24 15.99 24 12.012c0-3.984-.233-7.243-2.502-9.504C19.234.252 15.978 0 12 0zM4.906 7.405h5.624c1.47 0 3.007.068 3.764.827.746.746.827 2.233.83 3.676v4.54a.15.15 0 0 1-.152.147h-1.947a.15.15 0 0 1-.152-.148V11.83c-.002-.806-.048-1.634-.464-2.051-.358-.36-1.026-.441-1.72-.458H7.158a.15.15 0 0 0-.151.147v6.98a.15.15 0 0 1-.152.148H4.906a.15.15 0 0 1-.15-.148V7.554a.15.15 0 0 1 .15-.149zm12.131 0h1.949a.15.15 0 0 1 .15.15v8.892a.15.15 0 0 1-.15.148h-1.949a.15.15 0 0 1-.151-.148V7.554a.15.15 0 0 1 .151-.149zM8.92 10.948h2.046c.083 0 .15.066.15.147v5.352a.15.15 0 0 1-.15.148H8.92a.15.15 0 0 1-.152-.148v-5.352a.15.15 0 0 1 .152-.147Z"/></svg><span>Xiaomi</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="Motorola"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12C24.002 5.375 18.632.002 12.007 0H12zm7.327 18.065s-.581-2.627-1.528-4.197c-.514-.857-1.308-1.553-2.368-1.532-.745 0-1.399.423-2.2 1.553-.469.77-.882 1.573-1.235 2.403 0 0-.29-.675-.63-1.343a8.038 8.038 0 0 0-.605-1.049c-.804-1.13-1.455-1.539-2.2-1.553-1.049-.021-1.854.675-2.364 1.528-.948 1.574-1.528 4.197-1.528 4.197h-.864l4.606-15.12 3.56 11.804.024.021.024-.021 3.56-11.804 4.61 15.113h-.862z"/></svg><span>Motorola</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="OPPO"><path d="M2.85 12.786h-.001C1.639 12.774.858 12.2.858 11.321s.781-1.452 1.99-1.465c1.21.013 1.992.588 1.992 1.465s-.782 1.453-1.99 1.465zm.034-3.638h-.073C1.156 9.175 0 10.068 0 11.32s1.156 2.147 2.811 2.174h.073c1.655-.027 2.811-.921 2.811-2.174S4.54 9.175 2.885 9.148zm18.27 3.638c-1.21-.012-1.992-.587-1.992-1.465s.782-1.452 1.991-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.035-3.638h-.073c-1.655.027-2.811.92-2.811 2.173s1.156 2.147 2.81 2.174h.074C22.844 13.468 24 12.574 24 11.32s-1.156-2.146-2.811-2.173zm-6.126 3.638c-1.21-.012-1.99-.587-1.99-1.465s.78-1.452 1.99-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.036-3.638h-.073c-.789.013-1.464.222-1.955.574v-.37h-.857v5.5h.857v-1.931c.49.351 1.166.56 1.954.574h.074c1.655-.027 2.81-.921 2.81-2.174s-1.155-2.146-2.81-2.173zm-6.144 3.638c-1.21-.012-1.99-.587-1.99-1.465s.78-1.452 1.99-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.037-3.638H8.92c-.789.013-1.464.222-1.955.574v-.37h-.856v5.5h.856v-1.931c.491.351 1.166.56 1.955.574a3.728 3.728 0 0 0 .073 0c1.655-.027 2.811-.921 2.811-2.174s-1.156-2.146-2.81-2.173z"/></svg><span>OPPO</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="vivo"><path d="M19.604 14.101c-1.159 0-1.262-.95-1.262-1.24 0-.29.103-1.242 1.262-1.242h2.062c1.16 0 1.263.951 1.263 1.242 0 .29-.104 1.24-1.263 1.24m-2.062-3.527c-2.142 0-2.333 1.752-2.333 2.287 0 .535.19 2.286 2.333 2.286h2.062c2.143 0 2.334-1.751 2.334-2.286 0-.535-.19-2.287-2.334-2.287m-5.477.107c-.286 0-.345.05-.456.213-.11.164-2.022 3.082-2.022 3.082-.06.09-.126.126-.206.126-.08 0-.145-.036-.206-.126 0 0-1.912-2.918-2.022-3.082-.11-.164-.17-.213-.456-.213h-.668c-.154 0-.224.12-.127.267l2.283 3.467c.354.521.614.732 1.196.732s.842-.21 1.196-.732l2.284-3.467c.096-.146.026-.267-.128-.267m-8.876.284c0-.203.08-.284.283-.284h.505c.203 0 .283.08.283.283v3.9c0 .202-.08.283-.283.283h-.505c-.203 0-.283-.08-.283-.283zm-1.769-.285c-.287 0-.346.05-.456.213-.11.164-2.022 3.082-2.022 3.082-.061.09-.126.126-.206.126-.08 0-.145-.036-.206-.126 0 0-1.912-2.918-2.023-3.082-.11-.164-.169-.213-.455-.213H.175c-.171 0-.224.12-.127.267l2.283 3.467c.355.521.615.732 1.197.732.582 0 .842-.21 1.196-.732l2.283-3.467c.097-.146.044-.267-.127-.267m1.055-.893c-.165-.164-.165-.295 0-.46l.351-.351c.165-.165.296-.165.46 0l.352.351c.165.165.165.296 0 .46l-.352.352c-.164.165-.295.165-.46 0z"/></svg><span>vivo</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="Dell"><path d="M17.963 14.6V9.324h1.222v4.204h2.14v1.07h-3.362zm-9.784-3.288l2.98-2.292c.281.228.56.458.841.687l-2.827 2.14.611.535 2.827-2.216c.281.228.56.458.841.688a295.83 295.83 0 0 1-2.827 2.216l.61.536 2.83-2.295-.001-1.986h1.223v4.204h2.216v1.07h-3.362v-1.987c-.995.763-1.987 1.529-2.981 2.292l-2.981-2.292c-.144.729-.653 1.36-1.312 1.694-.285.147-.597.24-.915.276-.183.022-.367.017-.551.017H3.516V9.325H5.69a2.544 2.544 0 0 1 1.563.557c.454.36.778.872.927 1.43m-3.516-.917v3.21l.953-.001a1.377 1.377 0 0 0 1.036-.523 1.74 1.74 0 0 0 .182-1.889 1.494 1.494 0 0 0-.976-.766c-.166-.04-.338-.03-.507-.032h-.688zM11.82 0h.337a11.94 11.94 0 0 1 5.405 1.373 12.101 12.101 0 0 1 4.126 3.557A11.93 11.93 0 0 1 24 11.82v.36a11.963 11.963 0 0 1-3.236 8.033A11.967 11.967 0 0 1 12.182 24h-.361a11.993 11.993 0 0 1-4.145-.806 12.04 12.04 0 0 1-4.274-2.836A12.057 12.057 0 0 1 .576 15.67 12.006 12.006 0 0 1 0 12.181v-.361a11.924 11.924 0 0 1 1.992-6.396 12.211 12.211 0 0 1 4.71-4.172A11.875 11.875 0 0 1 11.82 0m-.153 1.23a10.724 10.724 0 0 0-6.43 2.375 10.78 10.78 0 0 0-3.319 4.573 10.858 10.858 0 0 0 .193 8.12 10.788 10.788 0 0 0 3.546 4.421 10.698 10.698 0 0 0 4.786 1.946c1.456.209 2.955.124 4.376-.26a10.756 10.756 0 0 0 5.075-3.062 10.742 10.742 0 0 0 2.686-5.28 10.915 10.915 0 0 0-.122-4.682 10.77 10.77 0 0 0-7.098-7.626 10.78 10.78 0 0 0-3.693-.525z"/></svg><span>Dell</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="Lenovo"><path d="M21.044 12.288c0 .5-.343.867-.815.867-.464 0-.827-.38-.827-.867 0-.51.343-.868.815-.868.464 0 .827.381.827.868zm-14.305-.92a.787.787 0 0 0-.651.307.991.991 0 0 0-.172.738l1.479-.614a.708.708 0 0 0-.656-.43zm6.963.052c-.472 0-.816.358-.816.868 0 .486.364.867.828.867.472 0 .815-.368.815-.867 0-.487-.363-.868-.827-.868zM24 7.997v8.006H0V7.997h24zM5.01 13.05H3.088V9.825H2.23v4.003h2.78v-.777zm1.137-.094l2.163-.897a1.667 1.667 0 0 0-.37-.86c-.284-.33-.704-.505-1.216-.505-.931 0-1.633.686-1.633 1.593 0 .93.704 1.593 1.726 1.593.572 0 1.158-.272 1.432-.589l-.535-.411c-.357.264-.56.326-.885.326-.292 0-.52-.09-.682-.25zm5.57-1.039c0-.709-.507-1.223-1.252-1.223a1.28 1.28 0 0 0-1.005.494v-.442h-.846v3.081h.846v-1.753c0-.316.245-.651.698-.651.35 0 .712.243.712.651v1.753h.847v-1.91zm3.647.37c0-.904-.725-1.593-1.65-1.593-.933 0-1.663.7-1.663 1.593 0 .903.726 1.592 1.651 1.592.932 0 1.662-.7 1.662-1.592zm2.066 1.54l1.268-3.081h-.967l-.765 2.099-.765-2.1h-.966l1.268 3.081h.927zm4.449-1.54c0-.904-.725-1.593-1.65-1.593-.932 0-1.662.7-1.662 1.593 0 .903.725 1.592 1.65 1.592.932 0 1.662-.7 1.662-1.592z"/></svg><span>Lenovo</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="HP"><path d="M12.0069 24h-.3572l2.459-6.7453h3.3796c.5907 0 1.2364-.4533 1.4424-1.0166l2.6652-7.3085c.4396-1.1952-.2473-2.1706-1.525-2.1706h-4.6983l-3.929 10.798-2.2255 6.127C3.929 22.434 0 17.6806 0 12.007 0 6.498 3.7092 1.8546 8.7647.4396L6.4705 6.759 2.6514 17.2547h2.5415L8.4488 8.339h1.9095l-3.2558 8.9158H9.644l3.0223-8.3251c.4396-1.1952-.2473-2.1706-1.525-2.1706h-2.143l2.459-6.7453C11.636 0 11.8145 0 11.9931 0 18.6285 0 24 5.3715 24 12.007c.0137 6.6216-5.3578 11.993-11.9931 11.993zM19.2742 8.325h-1.9096l-2.6789 7.336h1.9096l2.6789-7.336z"/></svg><span>HP</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="ASUS"><path d="M23.904 10.788V9.522h-4.656c-.972 0-1.41.6-1.482 1.182v.018-1.2h-1.368v1.266h1.362zm-6.144.456l-1.368-.078v1.458c0 .456-.228.594-1.02.594H14.28c-.654 0-.93-.186-.93-.594v-1.596l-1.386-.102v1.812h-.03c-.078-.528-.276-1.14-1.596-1.23L6 11.22c0 .666.474 1.062 1.218 1.14l3.024.306c.24.018.414.09.414.288 0 .216-.18.24-.456.24H5.946V11.22l-1.386-.09v3.348h5.646c1.26 0 1.662-.654 1.722-1.2h.03c.156.864.912 1.2 2.19 1.2h1.41c1.494 0 2.202-.456 2.202-1.524zm4.398.258l-4.338-.258c0 .666.438 1.11 1.182 1.17l3.09.24c.24.018.384.078.384.276 0 .186-.168.258-.516.258h-4.212v1.29h4.302c1.356 0 1.95-.474 1.95-1.554 0-.972-.534-1.338-1.842-1.422zm-10.194-1.98h1.386v1.266h-1.386zM3.798 11.07l-1.506-.15L0 14.478h1.686zm7.914-1.548h-4.23c-.984 0-1.416.612-1.518 1.2v-1.2H3.618c-.33 0-.486.102-.642.33l-.648.936h9.384Z"/></svg><span>ASUS</span></li>
+<li><svg viewBox="0 0 24 24" role="img" aria-label="LG"><path d="M14.522 14.078h3.27v1.33h-4.847v-6.83h1.577v5.5zm6.74-1.274h1.284v1.195c-.236.09-.698.18-1.137.18-1.42 0-1.893-.721-1.893-2.186 0-1.398.45-2.221 1.869-2.221.791 0 1.24.248 1.612.722l.982-.903c-.6-.855-1.646-1.114-2.629-1.114-2.208 0-3.368 1.205-3.368 3.504 0 2.288 1.047 3.528 3.358 3.528 1.06 0 2.096-.27 2.66-.665V11.53h-2.739v1.274zM5.291 6.709a5.29 5.29 0 1 1 0 10.582 5.291 5.291 0 1 1 0-10.582m3.16 8.457a4.445 4.445 0 0 0 1.31-3.161v-.242l-.22.001H6.596v.494h2.662l-.001.015a3.985 3.985 0 0 1-3.965 3.708 3.95 3.95 0 0 1-2.811-1.165 3.952 3.952 0 0 1-1.164-2.811c0-1.061.414-2.059 1.164-2.81a3.951 3.951 0 0 1 2.81-1.164l.252.003v-.495l-.251-.003a4.475 4.475 0 0 0-4.47 4.469c0 1.194.465 2.316 1.309 3.161a4.444 4.444 0 0 0 3.16 1.31 4.444 4.444 0 0 0 3.162-1.31m-2.91-1.297V9.644H5.04v4.72h1.556v-.495H5.543zm-1.265-3.552a.676.676 0 1 0-.675.674.676.676 0 0 0 .675-.674"/></svg><span>LG</span></li>
+          <!-- logos:end -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── features ───────────── -->
+    <section id="features" class="section">
       <div class="wrap">
-        <h2>Three clicks, no setup</h2>
-        <p class="section-lede">There's no separate app and nothing to configure. EveryScreen opens right on top of the page you're looking at.</p>
-        <div class="steps">
-          <div class="step"><span class="n">01</span><b>Open your page</b><span>Your production site, a staging URL or <code>localhost:3000</code>. Anything Chrome can open.</span></div>
-          <div class="step"><span class="n">02</span><b>Click EveryScreen</b><span>The page appears inside a real-size device. The page underneath stays exactly where you left it.</span></div>
-          <div class="step"><span class="n">03</span><b>Switch, compare, capture</b><span>Pick another device, put up to four side by side, rotate, take a screenshot or record a video.</span></div>
+        <div class="section-head" data-reveal>
+          <p class="kicker">What you get</p>
+          <h2>Everything you'd check on <em>real devices</em>, without the drawer full of them.</h2>
+        </div>
+
+        <div class="bento">
+          <article class="tile t-devices" data-reveal>
+            <div class="tile-copy">
+              <h3><span data-count="total">100</span> devices, each in its real colours</h3>
+              <p>This year's iPhones, Galaxies and Pixels, iPads, MacBooks, Windows laptops, iMacs, TVs, watches and smart displays. Pick the colour right under the device.</p>
+            </div>
+            <div class="picker" aria-hidden="true">
+              <div class="picker-search"><svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search 100 devices</div>
+              <ul class="picker-list">
+                <!-- picker:start -->
+<li><span class="dn">iPhone 18 Pro</span><span class="sws"><i class="sw" data-c="#5d1e2b" title="Burgundy"></i><i class="sw" data-c="#b9cfe0" title="Glacier Blue"></i><i class="sw" data-c="#e4e4e2" title="Silver"></i><i class="sw" data-c="#2a2a2d" title="Deep Black"></i></span></li><li><span class="dn">Galaxy S26 Ultra</span><span class="sws"><i class="sw" data-c="#4a3f72" title="Cobalt Violet"></i><i class="sw" data-c="#bdd3e6" title="Sky Blue"></i><i class="sw" data-c="#eeeeec" title="White"></i><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">Pixel 11 Pro</span><span class="sws"><i class="sw" data-c="#d7a68e" title="Canyon"></i><i class="sw" data-c="#6f7458" title="Olive"></i><i class="sw" data-c="#c9d6e0" title="Fog"></i><i class="sw" data-c="#2b2c2e" title="Obsidian"></i></span></li><li><span class="dn">MacBook Neo</span><span class="sws"><i class="sw" data-c="#d6dc6f" title="Citrus"></i><i class="sw" data-c="#eac9c4" title="Blush"></i><i class="sw" data-c="#3d4a78" title="Indigo"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i></span></li><li><span class="dn">iPhone Duo</span><span class="sws"><i class="sw" data-c="#232a3b" title="Night Sky"></i><i class="sw" data-c="#ecebe6" title="Star White"></i></span></li><li><span class="dn">Galaxy Z Fold8</span><span class="sws"><i class="sw" data-c="#3a3b3e" title="Graphite"></i><i class="sw" data-c="#ebe2d2" title="Cream"></i><i class="sw" data-c="#c4b7d9" title="Lavender"></i><i class="sw" data-c="#c6d4b6" title="Pistachio"></i></span></li><li><span class="dn">iPad Pro 11&quot;</span><span class="sws"><i class="sw" data-c="#2e2e30" title="Space Black"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i></span></li><li><span class="dn">Apple Watch Ultra 4</span><span class="sws"><i class="sw" data-c="#c9c3b8" title="Natural"></i><i class="sw" data-c="#2a2a2b" title="Black"></i></span></li><li><span class="dn">iMac 24&quot;</span><span class="sws"><i class="sw" data-c="#9dbcdc" title="Blue"></i><i class="sw" data-c="#acc9a7" title="Green"></i><i class="sw" data-c="#efbcbc" title="Pink"></i><i class="sw" data-c="#f2d982" title="Yellow"></i></span></li><li><span class="dn">Nothing Phone (3)</span><span class="sws"><i class="sw" data-c="#ededeb" title="White"></i><i class="sw" data-c="#1d1d1f" title="Black"></i></span></li>
+<!-- picker:end -->
+              </ul>
+            </div>
+          </article>
+
+          <article class="tile t-fold" data-reveal>
+            <div class="tile-copy">
+              <h3>Foldables that actually fold</h3>
+              <p>iPhone Duo and Galaxy Z Fold8 swing shut like a book. The page switches to the cover screen and relays out, just like on the real phone.</p>
+            </div>
+            <div class="fold-visual" aria-hidden="true">
+              <img class="fold-open" src="/img/devices/fold-open.webp" alt="" width="900" height="660" loading="lazy" />
+              <img class="fold-closed" src="/img/devices/fold-closed.webp" alt="" width="460" height="660" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="tile t-size" data-reveal>
+            <div class="measure" aria-hidden="true">
+              <div class="measure-box">
+                <span class="m-w">402</span>
+                <span class="m-h">820</span>
+                <span class="m-dpr">3×</span>
+              </div>
+            </div>
+            <div class="tile-copy">
+              <h3>Real sizes, real layout</h3>
+              <p>Screen size, pixel ratio, touch and user agent all match the device, so your media queries fire exactly as they would on it.</p>
+            </div>
+          </article>
+
+          <article class="tile t-capture" data-reveal>
+            <div class="rec" aria-hidden="true">
+              <span class="rec-dot"></span><span class="rec-time" data-rec>00:00</span>
+              <span class="rec-sep"></span>
+              <span class="chip">MP4</span><span class="chip">WebM</span><span class="chip">GIF</span>
+            </div>
+            <div class="tile-copy">
+              <h3>Screenshots and screen recordings</h3>
+              <p>PNG, JPEG or WebP, full page or just the screen. Record with page sound and your mic, pause any time, then download MP4, WebM or GIF.</p>
+            </div>
+          </article>
+
+          <article class="tile t-follow" data-reveal>
+            <div class="address" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="ic"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <span data-typer>localhost:3000/pricing</span><span class="caret"></span>
+            </div>
+            <div class="tile-copy">
+              <h3>Stays on, stays signed in</h3>
+              <p>Click around inside the device and the tab follows. Your session comes along, so logged-in pages just work.</p>
+            </div>
+          </article>
+
+          <article class="tile t-keys" data-reveal>
+            <div class="keys" aria-hidden="true">
+              <kbd>Alt</kbd><kbd>⇧</kbd><kbd>E</kbd>
+            </div>
+            <div class="tile-copy">
+              <h3>Keyboard first</h3>
+              <p>Open it, rotate, fold, zoom and capture without touching the mouse.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section>
+    <!-- ───────────── how ───────────── -->
+    <section id="how" class="section how">
       <div class="wrap">
-        <div class="split">
-          <div>
-            <h3>Real sizes, not guesses</h3>
-            <p>Each device opens at its actual CSS viewport, with its pixel ratio and user agent. Servers send the phone layout, and your media queries fire the way they do on the real thing.</p>
-            <p>The status bar, Mac menu bar and Windows taskbar take their space too, so an iPhone 17 Pro gives your page 402×820, just like Safari does.</p>
+        <div class="section-head" data-reveal>
+          <p class="kicker">How it works</p>
+          <h2>Three clicks. <em>Zero setup.</em></h2>
+        </div>
+        <ol class="steps">
+          <li data-reveal>
+            <span class="step-n">01</span>
+            <h3>Open your page</h3>
+            <p>Production, a staging link or <code>localhost:3000</code>. Anything Chrome can open.</p>
+          </li>
+          <li data-reveal>
+            <span class="step-n">02</span>
+            <h3>Click EveryScreen</h3>
+            <p>Or press <kbd>Alt</kbd> <kbd>⇧</kbd> <kbd>E</kbd>. Your page appears inside a real-size device, right on top of the tab.</p>
+          </li>
+          <li data-reveal>
+            <span class="step-n">03</span>
+            <h3>Compare and capture</h3>
+            <p>Put up to four devices side by side. Scroll and links stay in sync. Screenshot or record when it looks right.</p>
+          </li>
+        </ol>
+        <img class="sticker s-flame" src="/img/stickers/flame.svg" alt="" width="84" height="96" draggable="false" data-sticker />
+      </div>
+    </section>
+
+    <!-- ───────────── devices ───────────── -->
+    <section id="devices" class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">The library</p>
+          <h2>Every device, <em>every colour.</em></h2>
+          <p class="section-lede">All <span data-count="total">100</span> built in, with screen sizes from the makers' own specs. Need another one? Build it in the custom device editor.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Device types" data-tabs>
+          <!-- device-tabs:start -->
+<button type="button" role="tab" class="tab" id="tab-phones" aria-controls="panel-phones" aria-selected="true">Phones <span>45</span></button>
+          <button type="button" role="tab" class="tab" id="tab-tablets" aria-controls="panel-tablets" aria-selected="false">Tablets <span>14</span></button>
+          <button type="button" role="tab" class="tab" id="tab-laptops" aria-controls="panel-laptops" aria-selected="false">Laptops <span>16</span></button>
+          <button type="button" role="tab" class="tab" id="tab-desktops" aria-controls="panel-desktops" aria-selected="false">Desktops &amp; monitors <span>9</span></button>
+          <button type="button" role="tab" class="tab" id="tab-more" aria-controls="panel-more" aria-selected="false">TVs, watches &amp; home <span>16</span></button>
+<!-- device-tabs:end -->
+        </div>
+        <div class="device-panels" data-reveal>
+        <!-- device-panels:start -->
+<ul role="tabpanel" class="device-list" id="panel-phones" aria-labelledby="tab-phones"><li><span class="dn">iPhone 18 Pro Max</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#5d1e2b" title="Burgundy"></i><i class="sw" data-c="#b9cfe0" title="Glacier Blue"></i><i class="sw" data-c="#e4e4e2" title="Silver"></i><i class="sw" data-c="#2a2a2d" title="Deep Black"></i></span></li><li><span class="dn">iPhone 18 Pro</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#5d1e2b" title="Burgundy"></i><i class="sw" data-c="#b9cfe0" title="Glacier Blue"></i><i class="sw" data-c="#e4e4e2" title="Silver"></i><i class="sw" data-c="#2a2a2d" title="Deep Black"></i></span></li><li><span class="dn">iPhone Duo</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#232a3b" title="Night Sky"></i><i class="sw" data-c="#ecebe6" title="Star White"></i></span></li><li><span class="dn">iPhone 17 Pro Max</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#e0712f" title="Cosmic Orange"></i><i class="sw" data-c="#2d3b55" title="Deep Blue"></i><i class="sw" data-c="#e4e4e2" title="Silver"></i></span></li><li><span class="dn">iPhone 17 Pro</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#e0712f" title="Cosmic Orange"></i><i class="sw" data-c="#2d3b55" title="Deep Blue"></i><i class="sw" data-c="#e4e4e2" title="Silver"></i></span></li><li><span class="dn">iPhone Air</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#cddfed" title="Sky Blue"></i><i class="sw" data-c="#e8dcc2" title="Light Gold"></i><i class="sw" data-c="#f1f0eb" title="Cloud White"></i><i class="sw" data-c="#202022" title="Space Black"></i></span></li><li><span class="dn">iPhone 17</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#c9bedf" title="Lavender"></i><i class="sw" data-c="#b3bea1" title="Sage"></i><i class="sw" data-c="#a8bfd8" title="Mist Blue"></i><i class="sw" data-c="#f1f0ec" title="White"></i><i class="sw" data-c="#2b2b2d" title="Black"></i></span></li><li><span class="dn">iPhone 17e</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#f1f0ec" title="White"></i><i class="sw" data-c="#2b2b2d" title="Black"></i></span></li><li><span class="dn">iPhone 16 Pro Max</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#c4a68b" title="Desert Titanium"></i><i class="sw" data-c="#bcb6ab" title="Natural Titanium"></i><i class="sw" data-c="#eeede8" title="White Titanium"></i><i class="sw" data-c="#3b3b3c" title="Black Titanium"></i></span></li><li><span class="dn">iPhone 16 Pro</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#c4a68b" title="Desert Titanium"></i><i class="sw" data-c="#bcb6ab" title="Natural Titanium"></i><i class="sw" data-c="#eeede8" title="White Titanium"></i><i class="sw" data-c="#3b3b3c" title="Black Titanium"></i></span></li><li><span class="dn">iPhone 16 Plus</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#7d8de0" title="Ultramarine"></i><i class="sw" data-c="#a5cfcb" title="Teal"></i><i class="sw" data-c="#f0c5cf" title="Pink"></i><i class="sw" data-c="#f1f0ec" title="White"></i><i class="sw" data-c="#2b2b2d" title="Black"></i></span></li><li><span class="dn">iPhone 16</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#7d8de0" title="Ultramarine"></i><i class="sw" data-c="#a5cfcb" title="Teal"></i><i class="sw" data-c="#f0c5cf" title="Pink"></i><i class="sw" data-c="#f1f0ec" title="White"></i><i class="sw" data-c="#2b2b2d" title="Black"></i></span></li><li><span class="dn">iPhone 16e</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#f1f0ec" title="White"></i><i class="sw" data-c="#2b2b2d" title="Black"></i></span></li><li><span class="dn">iPhone 15 Pro Max</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#bcb6ab" title="Natural Titanium"></i><i class="sw" data-c="#3f4a5b" title="Blue Titanium"></i><i class="sw" data-c="#eeede8" title="White Titanium"></i><i class="sw" data-c="#3b3b3c" title="Black Titanium"></i></span></li><li><span class="dn">iPhone 15 Pro</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#bcb6ab" title="Natural Titanium"></i><i class="sw" data-c="#3f4a5b" title="Blue Titanium"></i><i class="sw" data-c="#eeede8" title="White Titanium"></i><i class="sw" data-c="#3b3b3c" title="Black Titanium"></i></span></li><li><span class="dn">iPhone 15</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#f3d9dd" title="Pink"></i><i class="sw" data-c="#f2eac4" title="Yellow"></i><i class="sw" data-c="#d6e4cf" title="Green"></i><i class="sw" data-c="#d1e0ea" title="Blue"></i><i class="sw" data-c="#3a3b3d" title="Black"></i></span></li><li><span class="dn">iPhone 14 Pro Max</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#594f63" title="Deep Purple"></i><i class="sw" data-c="#f1e4c8" title="Gold"></i><i class="sw" data-c="#e4e4e2" title="Silver"></i><i class="sw" data-c="#3d3b3a" title="Space Black"></i></span></li><li><span class="dn">iPhone 14</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#a0b4c7" title="Blue"></i><i class="sw" data-c="#e2d9ea" title="Purple"></i><i class="sw" data-c="#232a31" title="Midnight"></i><i class="sw" data-c="#f7f1ea" title="Starlight"></i><i class="sw" data-c="#bf0013" title="(PRODUCT)RED"></i></span></li><li><span class="dn">iPhone 13 Pro</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#9db6cf" title="Sierra Blue"></i><i class="sw" data-c="#576856" title="Alpine Green"></i><i class="sw" data-c="#f1e4c8" title="Gold"></i><i class="sw" data-c="#54524f" title="Graphite"></i></span></li><li><span class="dn">iPhone 13 mini</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#232a31" title="Midnight"></i><i class="sw" data-c="#f7f1ea" title="Starlight"></i><i class="sw" data-c="#f6d9d4" title="Pink"></i><i class="sw" data-c="#2f4a63" title="Blue"></i></span></li><li><span class="dn">iPhone SE</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#232a31" title="Midnight"></i><i class="sw" data-c="#f7f1ea" title="Starlight"></i><i class="sw" data-c="#bf0013" title="(PRODUCT)RED"></i></span></li><li><span class="dn">Galaxy S26 Ultra</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#4a3f72" title="Cobalt Violet"></i><i class="sw" data-c="#bdd3e6" title="Sky Blue"></i><i class="sw" data-c="#eeeeec" title="White"></i><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">Galaxy S26+</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#4a3f72" title="Cobalt Violet"></i><i class="sw" data-c="#bdd3e6" title="Sky Blue"></i><i class="sw" data-c="#eeeeec" title="White"></i><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">Galaxy S26</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#4a3f72" title="Cobalt Violet"></i><i class="sw" data-c="#bdd3e6" title="Sky Blue"></i><i class="sw" data-c="#eeeeec" title="White"></i><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">Galaxy Z Fold8</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#3a3b3e" title="Graphite"></i><i class="sw" data-c="#ebe2d2" title="Cream"></i><i class="sw" data-c="#c4b7d9" title="Lavender"></i><i class="sw" data-c="#c6d4b6" title="Pistachio"></i></span></li><li><span class="dn">Galaxy Z Flip8</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#34465f" title="Blue Shadow"></i><i class="sw" data-c="#df5a4e" title="Coralred"></i><i class="sw" data-c="#1c1c1e" title="Jetblack"></i></span></li><li><span class="dn">Galaxy S25 Ultra</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#9fb0c3" title="Titanium Silverblue"></i><i class="sw" data-c="#8d8b87" title="Titanium Gray"></i><i class="sw" data-c="#e5e4e0" title="Titanium Whitesilver"></i><i class="sw" data-c="#2e2f31" title="Titanium Black"></i></span></li><li><span class="dn">Galaxy A57</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#d9d9db" title="Awesome Lightgray"></i><i class="sw" data-c="#2b3550" title="Awesome Navy"></i></span></li><li><span class="dn">Pixel 11 Pro XL</span><span class="dm">Google</span><span class="sws"><i class="sw" data-c="#d7a68e" title="Canyon"></i><i class="sw" data-c="#6f7458" title="Olive"></i><i class="sw" data-c="#c9d6e0" title="Fog"></i><i class="sw" data-c="#2b2c2e" title="Obsidian"></i></span></li><li><span class="dn">Pixel 11 Pro</span><span class="dm">Google</span><span class="sws"><i class="sw" data-c="#d7a68e" title="Canyon"></i><i class="sw" data-c="#6f7458" title="Olive"></i><i class="sw" data-c="#c9d6e0" title="Fog"></i><i class="sw" data-c="#2b2c2e" title="Obsidian"></i></span></li><li><span class="dn">Pixel 10 Pro</span><span class="dm">Google</span><span class="sws"><i class="sw" data-c="#8e98a3" title="Moonstone"></i><i class="sw" data-c="#b9d3c4" title="Jade"></i><i class="sw" data-c="#ece6dd" title="Porcelain"></i><i class="sw" data-c="#2b2c2e" title="Obsidian"></i></span></li><li><span class="dn">Pixel 10</span><span class="dm">Google</span><span class="sws"><i class="sw" data-c="#3d4f8a" title="Indigo"></i><i class="sw" data-c="#d8de7d" title="Lemongrass"></i><i class="sw" data-c="#d7e2ea" title="Frost"></i><i class="sw" data-c="#2b2c2e" title="Obsidian"></i></span></li><li><span class="dn">Pixel 10a</span><span class="dm">Google</span><span class="sws"><i class="sw" data-c="#2b2c2e" title="Obsidian"></i><i class="sw" data-c="#ece6dd" title="Porcelain"></i></span></li><li><span class="dn">OnePlus 15</span><span class="dm">OnePlus</span><span class="sws"><i class="sw" data-c="#c9b79c" title="Sand Storm"></i><i class="sw" data-c="#6e5aa6" title="Ultra Violet"></i><i class="sw" data-c="#1d1d1f" title="Infinite Black"></i></span></li><li><span class="dn">OnePlus 13</span><span class="dm">OnePlus</span><span class="sws"><i class="sw" data-c="#1f3150" title="Midnight Ocean"></i><i class="sw" data-c="#e8e6e3" title="Arctic Dawn"></i><i class="sw" data-c="#1c1c1e" title="Black Eclipse"></i></span></li><li><span class="dn">OnePlus Nord 5</span><span class="dm">OnePlus</span><span class="sws"><i class="sw" data-c="#e6e0d6" title="Marble Sands"></i><i class="sw" data-c="#3d3e41" title="Phantom Grey"></i></span></li><li><span class="dn">Xiaomi 17 Ultra</span><span class="dm">Xiaomi</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Black"></i><i class="sw" data-c="#eeeeec" title="White"></i><i class="sw" data-c="#5d6b55" title="Green"></i></span></li><li><span class="dn">Xiaomi 17</span><span class="dm">Xiaomi</span><span class="sws"><i class="sw" data-c="#cfe0ea" title="Ice Blue"></i><i class="sw" data-c="#1f1f21" title="Black"></i><i class="sw" data-c="#eeeeec" title="White"></i></span></li><li><span class="dn">Redmi Note 15 Pro</span><span class="dm">Xiaomi</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Midnight Black"></i><i class="sw" data-c="#bcd2e2" title="Glacier Blue"></i></span></li><li><span class="dn">Nothing Phone (3)</span><span class="dm">Nothing</span><span class="sws"><i class="sw" data-c="#ededeb" title="White"></i><i class="sw" data-c="#1d1d1f" title="Black"></i></span></li><li><span class="dn">Nothing Phone (3a)</span><span class="dm">Nothing</span><span class="sws"><i class="sw" data-c="#ededeb" title="White"></i><i class="sw" data-c="#1d1d1f" title="Black"></i><i class="sw" data-c="#5876b5" title="Blue"></i></span></li><li><span class="dn">Oppo Find X9 Pro</span><span class="dm">Oppo</span><span class="sws"><i class="sw" data-c="#3a3b3d" title="Titanium Charcoal"></i><i class="sw" data-c="#efeeea" title="Silk White"></i></span></li><li><span class="dn">vivo X300 Pro</span><span class="dm">vivo</span><span class="sws"><i class="sw" data-c="#cdb48f" title="Dune Gold"></i><i class="sw" data-c="#1d1d1f" title="Phantom Black"></i></span></li><li><span class="dn">Motorola razr ultra</span><span class="dm">Motorola</span><span class="sws"><i class="sw" data-c="#3d4a3b" title="Scarab"></i><i class="sw" data-c="#8a6a4c" title="Mountain Trail"></i><i class="sw" data-c="#b0333a" title="Rio Red"></i></span></li><li><span class="dn">Moto G Power</span><span class="dm">Motorola</span><span class="sws"><i class="sw" data-c="#5b6066" title="Slate Gray"></i><i class="sw" data-c="#2d4a5c" title="Gibraltar Sea"></i></span></li></ul>
+        <ul role="tabpanel" class="device-list" id="panel-tablets" aria-labelledby="tab-tablets" hidden><li><span class="dn">iPad Pro 13&quot;</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#2e2e30" title="Space Black"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i></span></li><li><span class="dn">iPad Pro 11&quot;</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#2e2e30" title="Space Black"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i></span></li><li><span class="dn">iPad Air 13&quot;</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#a9bed3" title="Blue"></i><i class="sw" data-c="#bdb3d4" title="Purple"></i><i class="sw" data-c="#ece5d8" title="Starlight"></i><i class="sw" data-c="#5f6064" title="Space Gray"></i></span></li><li><span class="dn">iPad Air 11&quot;</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#a9bed3" title="Blue"></i><i class="sw" data-c="#bdb3d4" title="Purple"></i><i class="sw" data-c="#ece5d8" title="Starlight"></i><i class="sw" data-c="#5f6064" title="Space Gray"></i></span></li><li><span class="dn">iPad 11&quot; (A16)</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#9fc2e0" title="Blue"></i><i class="sw" data-c="#f0c4cf" title="Pink"></i><i class="sw" data-c="#f3dd88" title="Yellow"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i></span></li><li><span class="dn">iPad mini</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#a9bed3" title="Blue"></i><i class="sw" data-c="#bdb3d4" title="Purple"></i><i class="sw" data-c="#ece5d8" title="Starlight"></i><i class="sw" data-c="#5f6064" title="Space Gray"></i></span></li><li><span class="dn">Galaxy Tab S11 Ultra</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#5b5d61" title="Gray"></i><i class="sw" data-c="#dcdddf" title="Silver"></i></span></li><li><span class="dn">Galaxy Tab S10 FE</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#a9c0d9" title="Blue"></i><i class="sw" data-c="#5b5d61" title="Gray"></i><i class="sw" data-c="#dcdddf" title="Silver"></i></span></li><li><span class="dn">Galaxy Tab A9+</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#3a3b3e" title="Graphite"></i><i class="sw" data-c="#dcdddf" title="Silver"></i><i class="sw" data-c="#2b3550" title="Navy"></i></span></li><li><span class="dn">Pixel Tablet</span><span class="dm">Google</span><span class="sws"><i class="sw" data-c="#ece6dd" title="Porcelain"></i><i class="sw" data-c="#6d6f63" title="Hazel"></i></span></li><li><span class="dn">Xiaomi Pad 7</span><span class="dm">Xiaomi</span><span class="sws"><i class="sw" data-c="#3d3e41" title="Graphite Gray"></i><i class="sw" data-c="#a8b59c" title="Sage Green"></i></span></li><li><span class="dn">OnePlus Pad 3</span><span class="dm">OnePlus</span><span class="sws"><i class="sw" data-c="#d7d9dc" title="Frosted Silver"></i><i class="sw" data-c="#3e4c63" title="Storm Blue"></i></span></li><li><span class="dn">Lenovo Tab P12</span><span class="dm">Lenovo</span><span class="sws"><i class="sw" data-c="#56585c" title="Storm Grey"></i></span></li><li><span class="dn">Surface Pro 13&quot;</span><span class="dm">Microsoft</span><span class="sws"><i class="sw" data-c="#d9d9d7" title="Platinum"></i><i class="sw" data-c="#262628" title="Black"></i><i class="sw" data-c="#2f4a6b" title="Sapphire"></i><i class="sw" data-c="#a99a86" title="Dune"></i></span></li></ul>
+        <ul role="tabpanel" class="device-list" id="panel-laptops" aria-labelledby="tab-laptops" hidden><li><span class="dn">MacBook Neo</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#d6dc6f" title="Citrus"></i><i class="sw" data-c="#eac9c4" title="Blush"></i><i class="sw" data-c="#3d4a78" title="Indigo"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i></span></li><li><span class="dn">MacBook Air 13&quot; (M5)</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#c3d5e3" title="Sky Blue"></i><i class="sw" data-c="#e6dfd1" title="Starlight"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i><i class="sw" data-c="#2e3440" title="Midnight"></i></span></li><li><span class="dn">MacBook Air 15&quot; (M5)</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#c3d5e3" title="Sky Blue"></i><i class="sw" data-c="#e6dfd1" title="Starlight"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i><i class="sw" data-c="#2e3440" title="Midnight"></i></span></li><li><span class="dn">MacBook Pro 14&quot; (M5)</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#2c2c2e" title="Space Black"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i></span></li><li><span class="dn">MacBook Pro 16&quot;</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#2c2c2e" title="Space Black"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i></span></li><li><span class="dn">MacBook Air 13&quot; (M1)</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#e3e4e6" title="Silver"></i><i class="sw" data-c="#7d7e82" title="Space Gray"></i><i class="sw" data-c="#e9d2bd" title="Gold"></i></span></li><li><span class="dn">MacBook Pro 13&quot; (Intel)</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#7d7e82" title="Space Gray"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i></span></li><li><span class="dn">Dell XPS 13</span><span class="dm">Dell</span><span class="sws"><i class="sw" data-c="#d6d7d9" title="Platinum"></i><i class="sw" data-c="#3b3c3f" title="Graphite"></i></span></li><li><span class="dn">Dell Latitude 14</span><span class="dm">Dell</span><span class="sws"><i class="sw" data-c="#56585c" title="Titan Gray"></i></span></li><li><span class="dn">HP OmniBook 5 14&quot;</span><span class="dm">HP</span><span class="sws"><i class="sw" data-c="#d4d6d9" title="Glacier Silver"></i><i class="sw" data-c="#a9bfd6" title="Sky Blue"></i></span></li><li><span class="dn">Surface Laptop 13.8&quot;</span><span class="dm">Microsoft</span><span class="sws"><i class="sw" data-c="#d9d9d7" title="Platinum"></i><i class="sw" data-c="#2f4a6b" title="Sapphire"></i><i class="sw" data-c="#a99a86" title="Dune"></i><i class="sw" data-c="#262628" title="Black"></i></span></li><li><span class="dn">ThinkPad X1 Carbon</span><span class="dm">Lenovo</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Deep Black"></i></span></li><li><span class="dn">ASUS Zenbook 14 OLED</span><span class="dm">ASUS</span><span class="sws"><i class="sw" data-c="#2f3d5c" title="Ponder Blue"></i><i class="sw" data-c="#e8e6e1" title="Jasmine White"></i></span></li><li><span class="dn">15.6&quot; laptop</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#2a2a2c" title="Black"></i><i class="sw" data-c="#cfd1d4" title="Silver"></i></span></li><li><span class="dn">Budget laptop</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#2a2a2c" title="Black"></i></span></li><li><span class="dn">Chromebook 14&quot;</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#cfd1d4" title="Silver"></i><i class="sw" data-c="#2a2a2c" title="Black"></i></span></li></ul>
+        <ul role="tabpanel" class="device-list" id="panel-desktops" aria-labelledby="tab-desktops" hidden><li><span class="dn">iMac 24&quot;</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#9dbcdc" title="Blue"></i><i class="sw" data-c="#acc9a7" title="Green"></i><i class="sw" data-c="#efbcbc" title="Pink"></i><i class="sw" data-c="#f2d982" title="Yellow"></i><i class="sw" data-c="#f0b083" title="Orange"></i></span></li><li><span class="dn">Studio Display 27&quot;</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#e3e4e6" title="Silver"></i></span></li><li><span class="dn">24&quot; Full HD monitor</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">27&quot; QHD monitor</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">27&quot; 4K monitor @150%</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">32&quot; 4K monitor</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">34&quot; ultra-wide</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">49&quot; super ultra-wide</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">Self-service kiosk</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Black"></i></span></li></ul>
+        <ul role="tabpanel" class="device-list" id="panel-more" aria-labelledby="tab-more" hidden><li><span class="dn">Samsung Smart TV</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#18181a" title="Black"></i></span></li><li><span class="dn">LG webOS TV</span><span class="dm">LG</span><span class="sws"><i class="sw" data-c="#18181a" title="Black"></i></span></li><li><span class="dn">Google TV</span><span class="dm">Google</span><span class="sws"><i class="sw" data-c="#18181a" title="Black"></i></span></li><li><span class="dn">Apple Watch Ultra 4</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#c9c3b8" title="Natural"></i><i class="sw" data-c="#2a2a2b" title="Black"></i></span></li><li><span class="dn">Apple Watch Series 12</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#202022" title="Jet Black"></i><i class="sw" data-c="#e8c8bb" title="Rose Gold"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i><i class="sw" data-c="#5f6064" title="Space Gray"></i></span></li><li><span class="dn">Apple Watch Ultra 3</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#c9c3b8" title="Natural"></i><i class="sw" data-c="#2a2a2b" title="Black"></i></span></li><li><span class="dn">Apple Watch Series 11</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#202022" title="Jet Black"></i><i class="sw" data-c="#e8c8bb" title="Rose Gold"></i><i class="sw" data-c="#e3e4e6" title="Silver"></i><i class="sw" data-c="#5f6064" title="Space Gray"></i></span></li><li><span class="dn">Galaxy Watch8</span><span class="dm">Samsung</span><span class="sws"><i class="sw" data-c="#3a3b3e" title="Graphite"></i><i class="sw" data-c="#dcdddf" title="Silver"></i></span></li><li><span class="dn">Apple HomeView</span><span class="dm">Apple</span><span class="sws"><i class="sw" data-c="#e3e4e6" title="Silver"></i><i class="sw" data-c="#6b6c70" title="Space Gray"></i></span></li><li><span class="dn">Echo Show 5 (3rd gen)</span><span class="dm">Amazon</span><span class="sws"><i class="sw" data-c="#3a3b3e" title="Charcoal"></i><i class="sw" data-c="#e8e8e6" title="Glacier White"></i><i class="sw" data-c="#9fb4c8" title="Cloud Blue"></i></span></li><li><span class="dn">Echo Show 8 (4th gen)</span><span class="dm">Amazon</span><span class="sws"><i class="sw" data-c="#3a3b3e" title="Graphite"></i><i class="sw" data-c="#e8e8e6" title="Glacier White"></i></span></li><li><span class="dn">Echo Show 11</span><span class="dm">Amazon</span><span class="sws"><i class="sw" data-c="#3a3b3e" title="Graphite"></i><i class="sw" data-c="#e8e8e6" title="Glacier White"></i></span></li><li><span class="dn">Echo Show 15 (2nd gen)</span><span class="dm">Amazon</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">Echo Show 21</span><span class="dm">Amazon</span><span class="sws"><i class="sw" data-c="#1f1f21" title="Black"></i></span></li><li><span class="dn">Nest Hub Max</span><span class="dm">Google</span><span class="sws"><i class="sw" data-c="#e8e6e2" title="Chalk"></i><i class="sw" data-c="#3a3b3e" title="Charcoal"></i></span></li><li><span class="dn">Wall control panel</span><span class="dm">Generic</span><span class="sws"><i class="sw" data-c="#efefed" title="White"></i><i class="sw" data-c="#1f1f21" title="Black"></i></span></li></ul>
+<!-- device-panels:end -->
+        </div>
+        <div class="more-wrap"><button type="button" class="btn btn-ghost" data-more hidden>Show all</button></div>
+      </div>
+    </section>
+
+    <!-- ───────────── compare ───────────── -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Why not just DevTools?</p>
+          <h2>Device mode shows you a size. <em>EveryScreen shows you the device.</em></h2>
+        </div>
+        <div class="compare" data-reveal>
+          <table>
+            <thead>
+              <tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="us">EveryScreen</th><th scope="col">Browser device mode</th><th scope="col">Paid preview apps</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Looks like the real device</th><td class="us yes">Yes</td><td class="no">No</td><td class="yes">Some</td></tr>
+              <tr><th scope="row">Several devices at once</th><td class="us yes">Up to 4</td><td class="no">One</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Scroll and links in sync</th><td class="us yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Stays signed in</th><td class="us yes">Yes</td><td class="yes">Yes</td><td class="no">Often not</td></tr>
+              <tr><th scope="row">Foldables that fold</th><td class="us yes">Yes</td><td class="no">No</td><td class="no">Rarely</td></tr>
+              <tr><th scope="row">Screen recording</th><td class="us yes">MP4, WebM, GIF</td><td class="no">No</td><td class="yes">Some</td></tr>
+              <tr><th scope="row">Price</th><td class="us yes">Free</td><td class="yes">Free</td><td class="no">Monthly fee</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── faq ───────────── -->
+    <section id="faq" class="section">
+      <div class="wrap faq-grid">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Questions</p>
+          <h2>Good to <em>know.</em></h2>
+          <p class="section-lede">Something else? <a href="https://github.com/PRODHOSH/everyscreen/issues">Open an issue</a> or <a href="mailto:hello@prodhosh.me">email me</a>.</p>
+        </div>
+        <div class="faq" data-reveal>
+          <details name="faq" open><summary>Will I have to sign in again inside the phone?</summary><div><p>No. The preview is part of the page you're on, so the site sees your normal session.</p></div></details>
+          <details name="faq"><summary>Does it stay on when I go to another page?</summary><div><p>Yes. Type a new address or click a link, inside the device or on the page, and EveryScreen comes back with the same devices. Press × when you're done.</p></div></details>
+          <details name="faq"><summary>Does it work with localhost?</summary><div><p>Yes. Open your dev server and click EveryScreen. Hot reload keeps working inside the device.</p></div></details>
+          <details name="faq"><summary>Is it the same as testing on a real phone?</summary><div><p>For layout, very close: the viewport, pixel ratio, user agent, touch and screen size match the device. It still runs on Chrome's engine, so Safari-only bugs and real-world performance need a real phone.</p></div></details>
+          <details name="faq"><summary>Why does Chrome say it can "read and change data on all websites"?</summary><div><p>To show a site inside a device, EveryScreen lifts the "don't embed me" headers many sites send, and that needs access to whichever site the preview lands on. It only does this in the tab where you opened it, and never reads, stores or sends what's on the page. The code is open if you want to check.</p></div></details>
+          <details name="faq"><summary>What happens to my screenshots and recordings?</summary><div><p>They're made on your computer and saved where you choose. Nothing is uploaded. Read the <a href="/privacy">privacy policy</a>.</p></div></details>
+          <details name="faq"><summary>Is it really free?</summary><div><p>Yes, and the code is MIT-licensed. Device requests and pull requests are welcome.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── install ───────────── -->
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="cta-band" data-reveal>
+          <img class="sticker s-trio" src="/img/stickers/sparkle-trio.svg" alt="" width="80" height="80" draggable="false" data-sticker />
+          <img class="sticker s-flame2" src="/img/stickers/sparkles.svg" alt="" width="70" height="70" draggable="false" data-sticker />
+          <p class="kicker light">Get EveryScreen</p>
+          <h2>Ship layouts that hold up on <em>every screen.</em></h2>
+          <p>Coming to the Chrome Web Store. Until then, grab the latest release and load it in a minute.</p>
+          <div class="cta">
+            <a class="btn btn-primary btn-lg" href="https://github.com/PRODHOSH/everyscreen/releases/latest">Download the extension</a>
+            <a class="btn btn-glass btn-lg" href="https://github.com/PRODHOSH/everyscreen#install">How to install</a>
           </div>
-          <img src="/img/compare.webp" width="1512" height="900" loading="lazy" alt="iPhone 18 Pro, Galaxy S26 Ultra and iPad Pro side by side showing the same page" />
+          <ol class="install-steps">
+            <li><span>1</span>Download and unzip the release</li>
+            <li><span>2</span>Open <code>chrome://extensions</code> and turn on Developer mode</li>
+            <li><span>3</span>Click <b>Load unpacked</b> and pick the folder</li>
+          </ol>
         </div>
-        <div class="split flip">
-          <div>
-            <h3>100 devices in their real colours</h3>
-            <p>Burgundy iPhone 18 Pro, Citrus MacBook Neo, every iMac colour. The latest iPhones, iPhone Duo folded and unfolded, Galaxy, Pixel, OnePlus, Xiaomi, Nothing, Oppo and vivo phones, every current iPad, Android tablets, MacBook Neo, Air and Pro, Windows laptops, iMac, monitors, TVs and watches.</p>
-            <p>Missing one? Build it in a minute and share it with your team as a JSON file.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── maker ───────────── -->
+    <section class="section maker-section">
+      <div class="wrap">
+        <div class="maker" data-reveal>
+          <img class="maker-photo" src="/img/prodhosh.webp" alt="Prodhosh V.S" width="160" height="160" />
+          <div class="maker-copy">
+            <p class="kicker">Made by</p>
+            <h2>Prodhosh V.S</h2>
+            <p>I build things people actually use. EveryScreen started as the tool I wanted every time a layout broke on someone's phone after I'd shipped it.</p>
+            <ul class="socials">
+              <li><a href="https://prodhosh.me"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>prodhosh.me</a></li>
+              <li><a href="https://github.com/PRODHOSH"><svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>PRODHOSH</a></li>
+              <li><a href="https://www.linkedin.com/in/prodhoshvs"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>prodhoshvs</a></li>
+              <li><a href="mailto:hello@prodhosh.me"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hello@prodhosh.me</a></li>
+            </ul>
           </div>
-          <img src="/img/picker.webp" width="1512" height="900" loading="lazy" alt="The EveryScreen device picker with tiles for each phone model" />
+          <dl class="maker-stats">
+            <div><dt>Devices</dt><dd><span data-count="total">100</span></dd></div>
+            <div><dt>Makers</dt><dd><span data-count="brands">16</span></dd></div>
+            <div><dt>Trackers</dt><dd>0</dd></div>
+          </dl>
+          <img class="sticker s-heart" src="/img/stickers/heart.svg" alt="" width="72" height="72" draggable="false" data-sticker />
         </div>
-        <div class="split">
-          <div>
-            <h3>Foldables that fold, watches with real bands</h3>
-            <p>Fold iPhone Duo and Galaxy Z Fold8 shut like a book. Try every Apple Watch band. Check a dashboard on Apple HomeView or an Echo Show.</p>
-          </div>
-          <img src="/img/watch.webp" width="1512" height="900" loading="lazy" alt="Apple Watch Ultra 4 with an Alpine Loop, Series 12 and Apple HomeView" />
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2>The things you actually need</h2>
-        <p class="section-lede">Built for people who ship websites, with honest limits written down.</p>
-        <div class="grid">
-          <div class="cell"><b>Works on blocked sites</b><span>Pages that refuse to be embedded still open in the device frame, only inside EveryScreen's own view.</span></div>
-          <div class="cell"><b>Up to four devices</b><span>Side by side, with links and scrolling kept in step across all of them.</span></div>
-          <div class="cell"><b>Screenshots</b><span>The visible screen or the full page, with or without the frame, in PNG or JPEG.</span></div>
-          <div class="cell"><b>Screen recording</b><span>Record a device as a WebM video, cropped to the frame.</span></div>
-          <div class="cell"><b>Touch feel</b><span>A finger-sized cursor and drag-to-scroll on phones and tablets.</span></div>
-          <div class="cell"><b>Keyboard first</b><span>D for devices, R to rotate, S to capture, Esc to close. Every action has a key.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="devices">
-      <div class="wrap">
-        <h2>On the list today</h2>
-        <p class="section-lede">Apple sizes come from Apple's published specs. Others are worked out from the panel and default scaling, and are marked as estimates in the app.</p>
-        <div class="devices">
-          <span>iPhone 18 Pro Max</span><span>iPhone 18 Pro</span><span>iPhone Duo</span><span>iPhone 17 / Air / 16 / 15 / SE</span><span>Galaxy S26 Ultra</span><span>Galaxy Z Fold8 &amp; Flip8</span><span>Pixel 11 Pro</span><span>OnePlus 15</span><span>Xiaomi 17 Ultra</span><span>Nothing Phone (3)</span><span>Oppo Find X9 Pro</span><span>vivo X300 Pro</span><span>razr ultra</span><span>iPad Pro, Air, mini</span><span>Galaxy Tab S11</span><span>Surface Pro</span><span>MacBook Neo</span><span>MacBook Air M5</span><span>MacBook Pro 14 &amp; 16</span><span>Dell XPS 13</span><span>ThinkPad X1 Carbon</span><span>Surface Laptop</span><span>iMac 24″</span><span>Studio Display</span><span>Ultra-wide monitors</span><span>Samsung &amp; LG TVs</span><span>Apple Watch Ultra 3</span><span>Galaxy Watch8</span><span>Smart displays</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="wrap">
-        <h2>Questions</h2>
-        <details><summary>Will I have to sign in again inside the phone?</summary><p>No. The preview is part of the page you're on, so the site sees your normal session.</p></details>
-        <details><summary>Does it stay on when I go to another page?</summary><p>Yes. Type a new address or click a link and EveryScreen comes back on the new page with the same devices. Press × when you're done.</p></details>
-        <details><summary>Does it work with localhost?</summary><p>Yes. Open your dev server in a tab and click EveryScreen. Hot reload keeps working inside the device.</p></details>
-        <details><summary>Is it the same as testing on a real phone?</summary><p>For layout, very close: the viewport, pixel ratio, user agent and touch support match the device. It still runs on Chrome's engine, so Safari-only rendering bugs and real device performance need a real device.</p></details>
-        <details><summary>What does it do with my data?</summary><p>Nothing leaves your computer. There's no account, no analytics and no server. Settings are stored in Chrome. Read the <a href="/privacy">privacy policy</a>.</p></details>
-        <details><summary>Why does Chrome say it can "read and change data on all websites"?</summary><p>To show a site inside a device frame, EveryScreen has to lift the "don't embed me" headers many sites send, and that needs access to whichever site the preview ends up on. It only does this inside its own preview frames, after you click its button, and never reads, stores or sends what's on the page. The code is open if you want to check.</p></details>
-        <details><summary>Is it really free?</summary><p>Yes, and the code is MIT-licensed on GitHub. Contributions and device requests are welcome.</p></details>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="footer">
     <div class="wrap">
-      <span>EveryScreen · MIT licensed</span>
-      <span><a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="https://github.com/PRODHOSH/everyscreen">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/PRODHOSH/everyscreen/issues">Report a problem</a></span>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/"><img src="/img/mark.png" alt="" width="28" height="28" /><span>EveryScreen</span></a>
+          <p>See your site on every screen. Free and open source.</p>
+        </div>
+        <nav class="footer-cols" aria-label="Footer">
+          <div>
+            <h3>Product</h3>
+            <a href="#features">Features</a>
+            <a href="#devices">Devices</a>
+            <a href="#how">How it works</a>
+            <a href="#install">Install</a>
+          </div>
+          <div>
+            <h3>Project</h3>
+            <a href="https://github.com/PRODHOSH/everyscreen">Source code</a>
+            <a href="https://github.com/PRODHOSH/everyscreen/issues">Report a bug</a>
+            <a href="https://github.com/PRODHOSH/everyscreen/blob/main/CHANGELOG.md">Changelog</a>
+            <a href="/privacy">Privacy</a>
+          </div>
+          <div>
+            <h3>Maker</h3>
+            <a href="https://prodhosh.me">prodhosh.me</a>
+            <a href="https://github.com/PRODHOSH">GitHub</a>
+            <a href="https://www.linkedin.com/in/prodhoshvs">LinkedIn</a>
+            <a href="mailto:hello@prodhosh.me">Email</a>
+          </div>
+        </nav>
+      </div>
+      <p class="footer-word" aria-hidden="true">EveryScreen</p>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Prodhosh V.S · MIT licence</p>
+        <p class="fine">Stickers from <a href="https://stickitupx.com">Stick It Up</a> (MIT). Brand icons from <a href="https://simpleicons.org">Simple Icons</a>. Product names and logos belong to their owners; EveryScreen isn't affiliated with them.</p>
+      </div>
     </div>
   </footer>
 </body>

@@ -12,6 +12,7 @@ import css from "../styles.css?inline";
 import { configureRoot } from "@/lib/root";
 import { normalizeUrl } from "@/lib/url";
 import { useWorkspace } from "@/store/workspace";
+import { useRuntime } from "@/store/runtime";
 import { mountApp } from "@/overlay/mount";
 
 type Win = Window & { __everyscreenUi?: { close: () => void }; __everyscreenEnsure?: boolean };
@@ -63,6 +64,7 @@ type Win = Window & { __everyscreenUi?: { close: () => void }; __everyscreenEnsu
   let unmount = () => {};
   const close = () => {
     unmount();
+    document.removeEventListener("securitypolicyviolation", onViolation);
     host.remove();
     root.style.overflow = prevOverflow;
     document.adoptedStyleSheets = document.adoptedStyleSheets.filter((s) => s !== docSheet);
@@ -75,6 +77,33 @@ type Win = Window & { __everyscreenUi?: { close: () => void }; __everyscreenEnsu
       /* extension was reloaded; the worker cleans up on navigation */
     }
   };
+
+  // Some sites forbid frames in their own page's CSP (github.com does, even for
+  // itself), so every device shows "This content is blocked". Ask the worker to
+  // lift that for this tab; it reloads the page once and EveryScreen comes back.
+  let askedAt = 0;
+  const onViolation = (e: SecurityPolicyViolationEvent) => {
+    if (Date.now() - askedAt < 3000 || e.disposition !== "enforce" || !/^(frame|child|default)-src$/.test(e.effectiveDirective) || !/^https?:/.test(e.blockedURI)) return;
+    askedAt = Date.now();
+    try {
+      // For a page on this site the browser reports its full address: open that one.
+      if (chrome.runtime?.id) void chrome.runtime.sendMessage({ type: "allow-frames", href: e.blockedURI }).catch(() => {});
+    } catch {
+      /* extension was reloaded */
+    }
+  };
+  document.addEventListener("securitypolicyviolation", onViolation);
+
+  // Test builds only: lets the end-to-end tests show states that need a real
+  // toolbar click (a running recording, the save pop-up). Not in release builds.
+  if (__E2E__) {
+    document.addEventListener("everyscreen-test", (e) => {
+      const d = (e as CustomEvent<{ recordingResult?: string; recording?: boolean }>).detail ?? {};
+      const rt = useRuntime.getState();
+      if (d.recordingResult !== undefined) rt.setRecordingResult(d.recordingResult);
+      if (d.recording !== undefined) rt.setRecording(d.recording ? { target: useWorkspace.getState().selectedId ?? "", startedAt: Date.now() - 12_000, pausedFor: 0, pausedAt: null, pageSound: true, mic: false, mode: "tab" } : null);
+    });
+  }
 
   const parsed = normalizeUrl(location.href);
   useWorkspace.setState({ url: parsed.ok ? parsed.url : location.href });

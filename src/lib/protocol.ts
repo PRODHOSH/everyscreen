@@ -55,6 +55,8 @@ export type BackgroundRequest =
   | { type: "set-ua"; ua: UaHeader | null }
   | { type: "unregister" }
   | { type: "capture-visible" }
+  /** The page itself forbids frames (its own CSP frame-src): lift that for this tab and open `href` (the blocked page, same site) or reload. */
+  | { type: "allow-frames"; href?: string }
   /** From a preview frame: a cross-origin stylesheet it can't read itself. */
   | { type: "fetch-css"; url: string }
   | { type: "rec-start"; crop: RecCrop; fps: number; pageSound: boolean; mic: boolean; name: string }

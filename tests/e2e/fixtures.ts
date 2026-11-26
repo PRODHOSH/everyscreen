@@ -30,12 +30,13 @@ function startSite(): Promise<{ server: Server; url: string }> {
     res.writeHead(200, {
       "content-type": "text/html; charset=utf-8",
       "x-frame-options": "DENY",
-      "content-security-policy": "frame-ancestors 'none'",
+      // "/strict…" pages are like github.com: their own CSP doesn't allow frames from the site itself.
+      "content-security-policy": req.url?.startsWith("/strict") ? "frame-ancestors 'none'; frame-src https://example.com" : "frame-ancestors 'none'",
       ...(req.url === "/login" ? { "set-cookie": "session=abc; Path=/; HttpOnly; SameSite=Lax" } : {}),
     });
     res.end(`<!doctype html><title>Test page</title><meta name="viewport" content="width=device-width">
       <body style="margin:0;font:16px system-ui"><h1 id="ua">${ua.replace(/</g, "&lt;")}</h1><p id="auth">${signedIn ? "signed in" : "signed out"}</p>
-      <a id="next" href="/next">Next page</a>${"<p>Lorem ipsum dolor sit amet.</p>".repeat(200)}</body>`);
+      <a id="next" href="${req.url?.startsWith("/strict") ? "/strict-next" : "/next"}">Next page</a>${"<p>Lorem ipsum dolor sit amet.</p>".repeat(200)}</body>`);
   });
   return new Promise((r) => server.listen(0, "127.0.0.1", () => r({ server, url: `http://127.0.0.1:${(server.address() as { port: number }).port}/` })));
 }

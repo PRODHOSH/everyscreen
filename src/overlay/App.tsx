@@ -11,12 +11,14 @@ import type { BackgroundResponse, UaHeader } from "@/lib/protocol";
 import { normalizeUrl } from "@/lib/url";
 import { closeUi, uiRoot } from "@/lib/root";
 import { useWorkspace } from "@/store/workspace";
+import { useRuntime } from "@/store/runtime";
 import { navigateAll, startEngine } from "@/core/engine";
 import { CustomDeviceDialog } from "./CustomDeviceDialog";
 import { DevicePanel } from "./DevicePanel";
 import { InfoPanel } from "./InfoPanel";
 import { Rail } from "./Rail";
 import { RecorderBar } from "./RecorderBar";
+import { RecordingResult } from "./RecordingResult";
 import { SettingsDialog } from "./SettingsDialog";
 import { ShortcutsDialog } from "./ShortcutsDialog";
 import { Stage } from "./Stage";
@@ -117,6 +119,7 @@ export function App({ standalone }: { standalone: boolean }) {
   const stale = useStaleContext();
   const hydrated = useWorkspace((s) => s.hydrated);
   const panel = useWorkspace((s) => s.panel);
+  const recording = useRuntime((s) => !!s.recording);
   const url = useWorkspace((s) => s.url);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
@@ -154,10 +157,12 @@ export function App({ standalone }: { standalone: boolean }) {
       <div className="relative h-dvh w-full overflow-hidden bg-[var(--canvas)] text-foreground">
         {hydrated && ready && url && <Stage />}
         {standalone && <AddressBar empty={!url} />}
-        <Rail standalone={standalone} onClose={closeOverlay} onOpenSettings={() => setSettingsOpen(true)} onOpenShortcuts={() => setShortcutsOpen(true)} />
+        {/* while recording, the record controls take the toolbar's place */}
+        {!recording && <Rail standalone={standalone} onClose={closeOverlay} onOpenSettings={() => setSettingsOpen(true)} onOpenShortcuts={() => setShortcutsOpen(true)} />}
         {panel === "devices" && <DevicePanel onNewDevice={() => editDevice(null)} />}
         {panel === "info" && <InfoPanel />}
         <RecorderBar />
+        <RecordingResult />
         {stale && (
           <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/60 p-6 backdrop-blur-sm">
             <div className="max-w-sm rounded-2xl bg-popover p-6 text-center text-popover-foreground shadow-2xl">

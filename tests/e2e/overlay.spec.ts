@@ -171,3 +171,78 @@ test("device-width media queries follow the device, not the monitor", async ({ c
   // The cross-origin stylesheet's phone rule applies: no sideways scrolling on the iPhone.
   await expect.poll(metrics, { timeout: 10_000 }).toEqual([402, 402]);
 });
+
+test("works on a site whose own page forbids frames, like github.com", async ({ context, worker, site }) => {
+  const page = await context.newPage();
+  await page.goto(site + "strict");
+  await toggleOverlay(worker);
+  // EveryScreen sees the page's CSP when it opens, lifts it for this tab and reloads once.
+  await expect.poll(() => worker.evaluate(async () => (await chrome.declarativeNetRequest.getSessionRules()).some((r) => r.condition.resourceTypes?.includes("main_frame" as chrome.declarativeNetRequest.ResourceType))), { timeout: 10_000 }).toBe(true);
+  // Rule ids are small numbers of their own, never worked out from the tab id
+  // (real tab ids can be over two billion, past the largest id Chrome accepts).
+  const rules = await worker.evaluate(async () => (await chrome.declarativeNetRequest.getSessionRules()).map((r) => r.id));
+  expect(rules.length).toBe(2);
+  expect(Math.max(...rules)).toBeLessThan(10);
+  const device = page.frameLocator('iframe[title$="preview"]');
+  await expect(device.locator("#ua")).toContainText("iPhone", { timeout: 15_000 });
+  // Links inside the device work, and the tab's address follows along.
+  await device.locator("#next").click();
+  await expect.poll(() => page.url(), { timeout: 10_000 }).toBe(site + "strict-next");
+  await expect(device.locator("#ua")).toContainText("iPhone");
+  // Opening another page of the site in the tab: EveryScreen comes back and the devices still load.
+  await page.goto(site + "strict");
+  await expect(device.locator("#ua")).toContainText("iPhone", { timeout: 15_000 });
+  await device.locator("#next").click();
+  await expect.poll(() => page.url(), { timeout: 10_000 }).toBe(site + "strict-next");
+});
+
+test("shows a finished recording in a pop-up on the page, not a new window", async ({ context, worker, site }) => {
+  // A recording waiting to be saved, stored the way the recorder stores it.
+  const extOrigin = worker.url().replace(/\/[^/]*$/, "");
+  await worker.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const req = indexedDB.open("everyscreen-recordings", 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("recordings", { keyPath: "id" });
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const tx = req.result.transaction("recordings", "readwrite");
+          tx.objectStore("recordings").put({ id: "rec-test", name: "test", createdAt: Date.now(), durationMs: 2000, width: 800, height: 600, webm: new Blob(["x"], { type: "video/webm" }) });
+          tx.oncomplete = () => resolve();
+        };
+      }),
+  );
+  const page = await context.newPage();
+  await page.goto(site);
+  const pagesBefore = context.pages().length;
+  // The pop-up is the extension's save page in a frame on the website.
+  await page.evaluate((src) => {
+    const f = document.createElement("iframe");
+    f.id = "rec";
+    f.src = src;
+    f.style.cssText = "width:900px;height:600px";
+    document.body.prepend(f);
+    (window as Window & { __closed?: boolean }).__closed = false;
+    addEventListener("message", (e) => {
+      if ((e.data as { __esRec?: string })?.__esRec === "close") (window as Window & { __closed?: boolean }).__closed = true;
+    });
+  }, `${extOrigin}/recording.html?id=rec-test&embed=1`);
+  const save = page.frameLocator("#rec");
+  await expect(save.locator("#meta")).toHaveText("0:02 · 800×600");
+  await expect(save.getByRole("button", { name: /Download WebM/ })).toBeEnabled();
+  await save.getByRole("button", { name: "Discard" }).click();
+  await expect.poll(() => page.evaluate(() => (window as Window & { __closed?: boolean }).__closed)).toBe(true);
+  // Discarding removed it from storage, and no window or tab was opened.
+  const left = await worker.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const req = indexedDB.open("everyscreen-recordings", 1);
+        req.onsuccess = () => {
+          const r = req.result.transaction("recordings").objectStore("recordings").count();
+          r.onsuccess = () => resolve(r.result);
+        };
+      }),
+  );
+  expect(left).toBe(0);
+  expect(context.pages().length).toBe(pagesBefore);
+});

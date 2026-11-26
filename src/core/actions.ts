@@ -121,6 +121,9 @@ export async function toggleRecording(target: string) {
   if (!el) return;
   const inst = ws.instances.find((i) => i.id === target);
   const name = inst ? fileBase(inst) : `everyscreen-${urlSlug(ws.url)}-${timestamp()}`;
+  // Nothing of EveryScreen's may sit over the device while it's filmed.
+  ws.setPanel(null);
+  toast.dismiss();
   try {
     const res = await sendToBackground<BackgroundResponse>({ type: "rec-start", crop: cropOf(el), fps: ws.settings.recordingFps, pageSound: true, mic: false, name });
     if (!res.ok) throw new Error(res.error);
@@ -178,7 +181,9 @@ export async function stopRecording(discard = false) {
   if (!info) return;
   if (info.mode === "tab") {
     const res = await sendToBackground<BackgroundResponse>({ type: "rec-control", action: discard ? "discard" : "stop" }).catch(() => null);
-    if (!discard && res?.ok) toast.success("Recording ready", { description: "Save it as MP4, WebM or GIF in the window that opened." });
+    // Saved recordings open in a pop-up over the page: preview, MP4, WebM, GIF.
+    if (!discard && res?.ok && res.id) useRuntime.getState().setRecordingResult(res.id);
+    else if (!discard) toast.error("The recording couldn't be saved", { description: res && !res.ok ? res.error : undefined });
     return;
   }
   const rec = active;

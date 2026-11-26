@@ -186,9 +186,9 @@ flowchart TB
     CORE -.postMessage.- CT
 ```
 
-Built with React 19, TypeScript, Vite, Tailwind CSS 4, Base UI and Lucide. The UI components and design tokens come from the same design system as my other projects: Plus Jakarta Sans, a neutral palette, dark by default.
+Built with React 19, TypeScript, Vite, Tailwind CSS 4, Base UI and Lucide. The smartwatch frames are 3D renders made with [Three.js](https://threejs.org) at build time (`npm run watch:render`); the extension ships the images, not Three.js. The UI components and design tokens come from the same design system as my other projects: Plus Jakarta Sans, a neutral palette, dark by default.
 
-The marketing site in [`site/`](site) is plain HTML and CSS, deployed to [everyscreen.pages.dev](https://everyscreen.pages.dev) by Cloudflare Pages on every push to `main` (no build step; output folder `site`).
+The marketing site in [`site/`](site) is plain HTML, CSS and a little JavaScript, deployed to [everyscreen.pages.dev](https://everyscreen.pages.dev) by Cloudflare Pages on every push to `main` (no build step; output folder `site`). Its device list comes from the extension's own data (`npm run site:data`), and its device pictures are real EveryScreen frames showing the site itself (`npm run site:shots`). Animation by [Motion](https://motion.dev) (MIT), type in Geist and Instrument Serif (OFL), brand icons from [Simple Icons](https://simpleicons.org) (CC0) and stickers from [Stick It Up](https://stickitupx.com) (MIT).
 
 ## Contributing
 

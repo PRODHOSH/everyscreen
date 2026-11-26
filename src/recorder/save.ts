@@ -4,7 +4,23 @@ import { deleteRecording, getRecording } from "./db";
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const video = $<HTMLVideoElement>("video");
 const status = $("status");
-const id = new URLSearchParams(location.search).get("id") ?? "";
+const params = new URLSearchParams(location.search);
+const id = params.get("id") ?? "";
+// Shown in a pop-up over the page (see overlay/RecordingResult.tsx) rather than in its own window.
+const embed = params.get("embed") === "1" && window.parent !== window;
+if (embed) document.body.classList.add("embed");
+
+/** Removes the recording from storage, then closes this window or the pop-up. */
+async function finish() {
+  await deleteRecording(id).catch(() => {});
+  if (embed) window.parent.postMessage({ __esRec: "close" }, "*");
+  else window.close();
+}
+if (embed) {
+  window.addEventListener("message", (e) => {
+    if (e.source === window.parent && (e.data as { __esRec?: string })?.__esRec === "close-request") void finish();
+  });
+}
 
 function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
@@ -82,10 +98,7 @@ async function makeGif(src: Blob, onProgress: (p: number) => void): Promise<Blob
       btn.disabled = false;
     }
   };
-  $("discard").onclick = async () => {
-    await deleteRecording(id);
-    window.close();
-  };
+  $("discard").onclick = () => void finish();
   // Keep storage tidy: the recording is removed when this window closes.
   window.addEventListener("pagehide", () => void deleteRecording(id));
 })();

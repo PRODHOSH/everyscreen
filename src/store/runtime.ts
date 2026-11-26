@@ -38,6 +38,9 @@ export interface RuntimeState {
   /** Last picture of each foldable's open screen, shown on the swinging half. */
   foldShots: Record<string, string>;
   setFoldShot: (id: string, url: string | null) => void;
+  /** A finished recording waiting in the save pop-up (its id in the extension's storage). */
+  recordingResult: string | null;
+  setRecordingResult: (id: string | null) => void;
   busy: string | null;
   setFrame: (id: string, patch: Partial<FrameRuntime>) => void;
   ensureFrame: (id: string, src: string) => void;
@@ -57,6 +60,8 @@ export const useRuntime = create<RuntimeState>()((set) => ({
       else delete folding[id];
       return { folding };
     }),
+  recordingResult: null,
+  setRecordingResult: (recordingResult) => set({ recordingResult }),
   foldShots: {},
   setFoldShot: (id, url) =>
     set((s) => {

@@ -8,7 +8,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": resolve(import.meta.dirname, "src") } },
-  define: { "process.env.NODE_ENV": JSON.stringify("production") },
+  // __E2E__ is true only in `npm run build:e2e` (see ui.ts); release builds drop that code.
+  define: { "process.env.NODE_ENV": JSON.stringify("production"), __E2E__: JSON.stringify(process.env.EVERYSCREEN_E2E === "1") },
   build: {
     outDir: "dist",
     emptyOutDir: false,

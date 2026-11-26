@@ -4,6 +4,17 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+- Sites whose own page forbids frames, like github.com, showed "This content is blocked" in every device, and links inside the device didn't move the address bar. EveryScreen now lifts that rule for the tab while it's on, opens the page you clicked, and the address bar follows.
+
+- On some computers Chrome's tab ids are over two billion, and the rule that fixes sites like github.com was rejected ("Rule with id … has an invalid value"). Rules now get small ids of their own. EveryScreen also checks a page's frame rules as soon as it opens, so GitHub works from the first click, and recovers again if a page restored from cache brings the block back.
+- The recording controls appeared in the video when they overlapped the device. While recording they now take the toolbar's place on the right, where no device ever sits, and open panels and messages close first.
+
+### Changed
+- A finished recording opens in a pop-up over the page (preview, Download MP4, Download WebM, Make a GIF) instead of a separate window, which on a Mac in full screen opened as a new tab.
+- Apple Watch and Galaxy Watch are now 3D renders (made with Three.js when the extension is built): lit metal cases in each real colour, glass reflections over the live screen, a ridged Digital Crown, straps that curve away from you in any colour; the Ultra gets its titanium, raised rim, crown guard and orange Action button.
+- New website: device pictures made with EveryScreen itself, brand logos, a live device library, animation, dark mode, and a maker section.
+
 ## [1.0.0] - 2026-11-23
 
 First public release.

@@ -12,6 +12,7 @@
  *     returns immediately on every page except EveryScreen's preview frames.
  *  4. Captures the visible tab for screenshots.
  */
+import { cspAllowsOwnFrames } from "../lib/csp";
 import type { BackgroundRequest, BackgroundResponse } from "../lib/protocol";
 
 const HOST_ORIGINS = ["http://*/*", "https://*/*"];
@@ -70,12 +71,43 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
 /* ───────────────────────── frame header rule ───────────────────────── */
 
-/**
- * One session rule per tab with an open overlay; rule id = tab id. Scoped to
- * sub-frame requests of that tab only, so the page itself is never affected.
+/*
+ * Session rules, per tab, found by the tab they're for (condition.tabIds), never
+ * by a number worked out from the tab id: Chrome's tab ids can be over two
+ * billion, close to the largest rule id allowed. Each rule just takes the next
+ * free id. Changes go through one queue so two at once can't pick the same id.
+ *
+ *  - "frame": sub-frames of the tab. Removes the headers that stop a page being
+ *    shown in a frame and sends the device's user agent. The page itself is never
+ *    affected by this one.
+ *  - "page": the tab's top page. Only for sites (github.com, for one) whose own
+ *    CSP forbids frames from the site itself, which blocks every device with
+ *    "This content is blocked". Drops that page's CSP while EveryScreen is on.
  */
+type RuleKind = "frame" | "page";
+const DNR = chrome.declarativeNetRequest;
+const kindOf = (r: chrome.declarativeNetRequest.Rule): RuleKind | null =>
+  r.condition.resourceTypes?.includes(DNR.ResourceType.SUB_FRAME) ? "frame" : r.condition.resourceTypes?.includes(DNR.ResourceType.MAIN_FRAME) ? "page" : null;
+
+let ruleQueue: Promise<unknown> = Promise.resolve();
+function setTabRule(tabId: number, kind: RuleKind | "all", rule: Omit<chrome.declarativeNetRequest.Rule, "id"> | null): Promise<void> {
+  const run = async () => {
+    const rules = await DNR.getSessionRules();
+    const mine = rules.filter((r) => r.condition.tabIds?.includes(tabId) && (kind === "all" || kindOf(r) === kind));
+    const removeRuleIds = mine.map((r) => r.id);
+    const used = new Set(rules.map((r) => r.id));
+    let id = 1;
+    while (used.has(id)) id++;
+    if (!rule && !removeRuleIds.length) return;
+    await DNR.updateSessionRules({ removeRuleIds, addRules: rule ? [{ ...rule, id }] : [] });
+  };
+  const next = ruleQueue.then(run, run);
+  ruleQueue = next.catch(() => {});
+  return next;
+}
+
 async function updateFrameRule(tabId: number, ua: { userAgent: string; mobile: boolean; platform: string } | null) {
-  const H = chrome.declarativeNetRequest.HeaderOperation;
+  const H = DNR.HeaderOperation;
   const requestHeaders: chrome.declarativeNetRequest.ModifyHeaderInfo[] = ua
     ? [
         { header: "user-agent", operation: H.SET, value: ua.userAgent },
@@ -83,29 +115,31 @@ async function updateFrameRule(tabId: number, ua: { userAgent: string; mobile: b
         { header: "sec-ch-ua-platform", operation: H.SET, value: `"${ua.platform}"` },
       ]
     : [];
-  await chrome.declarativeNetRequest.updateSessionRules({
-    removeRuleIds: [tabId],
-    addRules: [
-      {
-        id: tabId,
-        priority: 1,
-        action: {
-          type: chrome.declarativeNetRequest.RuleActionType.MODIFY_HEADERS,
-          responseHeaders: [
-            { header: "x-frame-options", operation: H.REMOVE },
-            { header: "content-security-policy", operation: H.REMOVE },
-          ],
-          ...(requestHeaders.length ? { requestHeaders } : {}),
-        },
-        condition: { tabIds: [tabId], resourceTypes: [chrome.declarativeNetRequest.ResourceType.SUB_FRAME] },
-      },
-    ],
+  await setTabRule(tabId, "frame", {
+    priority: 1,
+    action: {
+      type: DNR.RuleActionType.MODIFY_HEADERS,
+      responseHeaders: [
+        { header: "x-frame-options", operation: H.REMOVE },
+        { header: "content-security-policy", operation: H.REMOVE },
+      ],
+      ...(requestHeaders.length ? { requestHeaders } : {}),
+    },
+    condition: { tabIds: [tabId], resourceTypes: [DNR.ResourceType.SUB_FRAME] },
   });
 }
 
+async function updatePageRule(tabId: number) {
+  await setTabRule(tabId, "page", {
+    priority: 1,
+    action: { type: DNR.RuleActionType.MODIFY_HEADERS, responseHeaders: [{ header: "content-security-policy", operation: DNR.HeaderOperation.REMOVE }] },
+    condition: { tabIds: [tabId], resourceTypes: [DNR.ResourceType.MAIN_FRAME] },
+  });
+}
+
+/** Removes every rule EveryScreen has for this tab. */
 async function removeFrameRule(tabId: number) {
-  const rules = await chrome.declarativeNetRequest.getSessionRules();
-  if (rules.some((r) => r.id === tabId)) await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [tabId] });
+  await setTabRule(tabId, "all", null);
 }
 
 /* ───────────────────────── staying on across pages ───────────────────────── */
@@ -120,12 +154,62 @@ async function removeFrameRule(tabId: number) {
 type UaHeader = { userAgent: string; mobile: boolean; platform: string } | null;
 const onKey = (tabId: number) => `on:${tabId}`;
 
-async function getOn(tabId: number): Promise<{ ua: UaHeader } | undefined> {
-  return (await chrome.storage.session.get(onKey(tabId)))[onKey(tabId)] as { ua: UaHeader } | undefined;
+type OnState = { ua: UaHeader; frames?: boolean; framesAt?: number };
+
+async function getOn(tabId: number): Promise<OnState | undefined> {
+  return (await chrome.storage.session.get(onKey(tabId)))[onKey(tabId)] as OnState | undefined;
 }
 async function setOn(tabId: number, ua: UaHeader) {
-  await chrome.storage.session.set({ [onKey(tabId)]: { ua } });
+  const prev = await getOn(tabId);
+  await chrome.storage.session.set({ [onKey(tabId)]: { ...prev, ua } });
   await updateFrameRule(tabId, ua);
+}
+
+/**
+ * The page blocks the device frames (its own CSP). Lifts that for this tab and
+ * loads `href` (the page that was blocked, if it's on this site) or reloads.
+ * It can happen again later in the same tab (a page restored from the back/forward
+ * cache, or one Chrome loaded ahead of time, still has its CSP), so it may run
+ * again, just never twice within a few seconds (a <meta> CSP can't be lifted).
+ */
+async function allowFrames(tabId: number, pageUrl: string | undefined, href: string | undefined): Promise<boolean> {
+  const on = await getOn(tabId);
+  if (!on) return false;
+  if (on.frames && on.framesAt && Date.now() - on.framesAt < 6000) return false;
+  await chrome.storage.session.set({ [onKey(tabId)]: { ...on, frames: true, framesAt: Date.now() } });
+  await updatePageRule(tabId);
+  let target: string | undefined;
+  try {
+    if (href && pageUrl && /^https?:$/.test(new URL(href).protocol) && new URL(href).origin === new URL(pageUrl).origin) target = href;
+  } catch {
+    /* not a URL */
+  }
+  if (target && target !== pageUrl) await chrome.tabs.update(tabId, { url: target });
+  else await chrome.tabs.reload(tabId, { bypassCache: true });
+  return true;
+}
+
+/**
+ * When EveryScreen turns on, look at the page's CSP once (headers only, no
+ * cookies). If it doesn't allow frames from its own site, set the tab up before
+ * any device gets blocked, rather than after the first click inside one.
+ */
+async function precheckFrames(tabId: number, pageUrl: string | undefined) {
+  if (!pageUrl || !/^https?:\/\//.test(pageUrl)) return;
+  const on = await getOn(tabId);
+  if (!on || on.frames) return;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 4000);
+  try {
+    const res = await fetch(pageUrl, { credentials: "omit", cache: "no-store", signal: ctrl.signal });
+    const csp = res.headers.get("content-security-policy");
+    ctrl.abort(); // only the headers were needed
+    if (!cspAllowsOwnFrames(csp, res.url || pageUrl)) await allowFrames(tabId, pageUrl, pageUrl);
+  } catch {
+    /* offline or blocked: the in-page check still catches it */
+  } finally {
+    clearTimeout(timer);
+  }
 }
 async function setOff(tabId: number) {
   await chrome.storage.session.remove(onKey(tabId));
@@ -138,6 +222,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
   const on = await getOn(tabId);
   if (!on) return;
   await updateFrameRule(tabId, on.ua);
+  if (on.frames) await updatePageRule(tabId);
   try {
     // "ensure" mode: open if missing, never toggle an open one closed.
     await chrome.scripting.executeScript({ target: { tabId }, func: () => ((window as Window & { __everyscreenEnsure?: boolean }).__everyscreenEnsure = true) });
@@ -212,7 +297,7 @@ async function handleRecording(msg: BackgroundRequest, tabId: number): Promise<B
       return toOffscreen({ type: "crop", crop: msg.crop });
     case "rec-control": {
       const res = await toOffscreen<BackgroundResponse>({ type: msg.action });
-      if (msg.action === "stop" && res.ok && res.id) await openWindow(`recording.html?id=${res.id}`, 900, 720);
+      // The overlay shows the save pop-up itself (preview, MP4, WebM, GIF), right over the page.
       if (msg.action === "stop" || msg.action === "discard") await chrome.offscreen.closeDocument().catch(() => {});
       return res;
     }
@@ -234,8 +319,14 @@ async function handle(msg: BackgroundRequest, sender: chrome.runtime.MessageSend
     case "set-ua":
       // The standalone page is its own tab: give it the rule, but there's nothing to re-open.
       if (sender.url?.startsWith(OVERLAY_URL)) await updateFrameRule(tabId, msg.ua);
-      else await setOn(tabId, msg.ua);
+      else {
+        await setOn(tabId, msg.ua);
+        if (msg.type === "register") void precheckFrames(tabId, sender.tab?.url);
+      }
       return { ok: true };
+    case "allow-frames":
+      if (sender.url?.startsWith(OVERLAY_URL)) return { ok: false, error: "Not a page." };
+      return (await allowFrames(tabId, sender.tab?.url, msg.href)) ? { ok: true } : { ok: false, error: "The page can't be changed to allow frames." };
     case "unregister":
       await setOff(tabId);
       return { ok: true };
@@ -251,7 +342,7 @@ async function handle(msg: BackgroundRequest, sender: chrome.runtime.MessageSend
   }
 }
 
-const KNOWN = new Set(["register", "set-ua", "unregister", "capture-visible", "fetch-css", "rec-start", "rec-audio", "rec-crop", "rec-control"]);
+const KNOWN = new Set(["register", "set-ua", "unregister", "allow-frames", "capture-visible", "fetch-css", "rec-start", "rec-audio", "rec-crop", "rec-control"]);
 
 chrome.runtime.onMessage.addListener((msg: BackgroundRequest, sender, sendResponse) => {
   if (!msg || typeof msg !== "object" || !KNOWN.has((msg as { type?: string }).type ?? "")) return false;

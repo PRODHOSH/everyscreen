@@ -139,18 +139,20 @@ export function frameGeometry(style: FrameStyle, viewport: Size, bezel: number, 
     case "watch":
     case "round": {
       // Case, plus straps above and below. Crown/buttons stick out on the right.
+      // A little room on the left too, for the Ultra's Action button.
       const cw = w + bezel * 2;
       const ch = h + bezel * 2;
       const strapH = Math.round(ch * 0.55);
-      const crown = Math.round(cw * 0.07);
+      const crown = Math.round(cw * 0.08);
+      const lead = Math.round(cw * 0.035);
       const radius = style === "round" ? cw / 2 : cornerRadius + bezel;
       return {
-        width: cw + crown,
+        width: lead + cw + crown,
         height: ch + strapH * 2,
-        screen: { left: bezel, top: strapH + bezel, width: w, height: h, radius: style === "round" ? w / 2 : cornerRadius },
-        body: { left: 0, top: strapH, width: cw, height: ch, radius },
-        top: { left: cw * 0.13, top: 0, width: cw * 0.74, height: strapH + 6 },
-        base: { left: cw * 0.13, top: strapH + ch - 6, width: cw * 0.74, height: strapH + 6 },
+        screen: { left: lead + bezel, top: strapH + bezel, width: w, height: h, radius: style === "round" ? w / 2 : cornerRadius },
+        body: { left: lead, top: strapH, width: cw, height: ch, radius },
+        top: { left: lead + cw * 0.12, top: 0, width: cw * 0.76, height: strapH + 10 },
+        base: { left: lead + cw * 0.12, top: strapH + ch - 10, width: cw * 0.76, height: strapH + 10 },
       };
     }
 

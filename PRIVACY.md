@@ -12,7 +12,7 @@ Your settings, the devices you used last, starred devices and any custom devices
 
 When you click the EveryScreen button, it opens over the current tab and loads that same page inside a device frame. Your browser requests the page directly from the website, as if you had opened it yourself. EveryScreen does not read, copy or transmit the page's content.
 
-Screenshots and recordings are made on your computer and saved to your Downloads folder. While you decide how to save a recording, it's kept in the extension's local storage and deleted when you close the save window. The microphone is used only if you turn it on during a recording.
+Screenshots and recordings are made on your computer and saved to your Downloads folder. While you decide how to save a recording, it's kept in the extension's local storage and deleted when you close the save pop-up. The microphone is used only if you turn it on during a recording.
 
 ## Permissions
 
@@ -20,7 +20,7 @@ Screenshots and recordings are made on your computer and saved to your Downloads
 |---|---|
 | `activeTab` | Run on the tab you clicked, only after you click. |
 | `scripting` | Add the EveryScreen view on top of that tab. |
-| `declarativeNetRequestWithHostAccess` | Inside EveryScreen's own preview frames only: remove the headers that stop a page being shown in a frame, and send the chosen device's user agent. Never applies to normal browsing. |
+| `declarativeNetRequestWithHostAccess` | Inside EveryScreen's own preview frames only: remove the headers that stop a page being shown in a frame, and send the chosen device's user agent. A few sites (github.com, for example) also forbid frames in their own page; on those, and only in the tab where EveryScreen is open, it also lifts that page's frame rule until you close EveryScreen. To spot this when you open EveryScreen, it requests the page's headers once, without your cookies. Never applies to normal browsing. |
 | `storage` | Save settings and custom devices on this computer. |
 | `contextMenus` | Add "Preview this page on other devices" to the right-click menu. |
 | `tabCapture` | Record the EveryScreen tab when you press record, without the share picker. Nothing is recorded otherwise. |
@@ -33,4 +33,4 @@ The website is static and hosted on Cloudflare Pages. It sets no cookies and loa
 
 ## Contact
 
-[Open an issue](https://github.com/PRODHOSH/everyscreen/issues) with any question.
+Email [hello@prodhosh.me](mailto:hello@prodhosh.me) or [open an issue](https://github.com/PRODHOSH/everyscreen/issues) with any question.

@@ -43,6 +43,9 @@ const manifest = {
   // rule apply to whatever site the preview lands on, and runs the in-frame
   // helper (inert everywhere except EveryScreen preview frames).
   host_permissions: hostPermissions,
+  // The recording save page, so it can open as a pop-up over the page (it reads
+  // the video from the extension's own storage), and the rendered watch images.
+  web_accessible_resources: [{ resources: ["recording.html", "watch/*"], matches: ["http://*/*", "https://*/*"] }],
   content_scripts: [
     { matches: pageMatches, js: ["agent-main.js"], run_at: "document_start", all_frames: true, world: "MAIN" },
     { matches: pageMatches, js: ["agent.js"], run_at: "document_start", all_frames: true },
