@@ -1,6 +1,6 @@
 {
   "name": "everyscreen",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "See your site on every screen. An open-source Chrome extension that previews any URL on 100+ real device viewports, side by side.",
   "license": "MIT",

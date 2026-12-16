@@ -4,6 +4,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Fixed
 - Sites whose own page forbids frames, like github.com, showed "This content is blocked" in every device, and links inside the device didn't move the address bar. EveryScreen now lifts that rule for the tab while it's on, opens the page you clicked, and the address bar follows.
 
@@ -39,5 +41,6 @@ First public release.
 - Settings for devices, display, behaviour, capture and privacy.
 - Standalone preview for pages where Chrome doesn't allow extensions.
 
-[Unreleased]: https://github.com/PRODHOSH/everyscreen/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/PRODHOSH/everyscreen/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/PRODHOSH/everyscreen/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/PRODHOSH/everyscreen/releases/tag/v1.0.0
